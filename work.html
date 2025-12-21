@@ -1,290 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Iatridis Design – Work</title>
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <title>Iatridis Design – Work</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<style>
-/* RESET */
-* { margin:0; padding:0; box-sizing:border-box; }
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-:root{
-  --ink:#2b2724;
-  --ink-light:#6a5f55;
-  --bg:#f7f3ee;
-  --card:#fefbf7;
-  --border:rgba(164,150,138,.45);
-  --shadow:0 12px 26px rgba(0,0,0,.06);
-}
+    :root{
+      --ink-light: #6a5f55;
+      --ink-dark: #2b2724;
+      --card: #fefbf7;
+      --border: rgba(164,150,138,0.45);
+      --shadow: 0 12px 26px rgba(0,0,0,0.06);
+    }
 
-body{
-  font-family:system-ui, sans-serif;
-  background:radial-gradient(circle at 20% 0%, #f3ece5 0, #f7f3ee 40%, #faf8f5 100%);
-  color:var(--ink);
-}
+    body{
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #f3ece5 0, #f7f3ee 40%, #faf8f5 100%);
+      color: var(--ink-dark);
+    }
 
-a{color:inherit;text-decoration:none}
+    a { color: inherit; text-decoration: none; }
 
-.page{
-  max-width:1100px;
-  margin:0 auto;
-  padding:28px 18px 56px;
-}
+    .page{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
 
-/* TOP */
-.topbar{
-  display:flex;
-  justify-content:space-between;
-  font-size:.78rem;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--ink-light);
-  margin-bottom:18px;
-}
+    .topbar{
+      display:flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-/* HEADER */
-.header-card{
-  background:linear-gradient(135deg,#fefbf7,#f3e7dd);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:26px;
-  box-shadow:var(--shadow);
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:16px;
-  margin-bottom:22px;
-}
+    .header-card{
+      padding: 26px 22px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fefbf7 0, #f3e7dd 45%, #f8f4ef 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
 
-h1{
-  font-size:2rem;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-}
+    .kicker{
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--ink-light);
+    }
 
-.sub{max-width:640px;color:#4a423c}
+    h1{
+      margin-top: 6px;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
 
-/* BUTTONS */
-.btn{
-  padding:9px 22px;
-  border-radius:999px;
-  border:1px solid var(--ink);
-  font-size:.78rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-}
+    .sub{
+      margin-top: 8px;
+      max-width: 650px;
+      color: #4a423c;
+      font-size: 0.95rem;
+    }
 
-.btn.primary{
-  background:var(--ink);
-  color:#f7f3ee;
-}
+    .grid{
+      display:grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+    }
 
-/* GRID */
-.grid{
-  display:grid;
-  gap:16px;
-  grid-template-columns:repeat(2,1fr);
-}
+    @media (min-width: 700px){
+      .grid{ grid-template-columns: repeat(3, 1fr); }
+    }
 
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+    @media (min-width: 980px){
+      .grid{ grid-template-columns: repeat(4, 1fr); }
+    }
 
-.tile{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:18px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-  cursor:pointer;
-  transition:transform .2s;
-}
+    .tile{
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
 
-.tile:hover{transform:translateY(-2px)}
+    .tile:hover{ transform: translateY(-2px); }
 
-.tile-media{
-  aspect-ratio:1/1;
-  background:linear-gradient(135deg,#f3e9df,#f7f1ea);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:.75rem;
-  text-transform:uppercase;
-  color:rgba(0,0,0,.5);
-}
+    .tile-media{
+      aspect-ratio: 1 / 1;
+    }
 
-.tile-media img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+    .tile-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-.tile-body{padding:12px}
+    .tile-body{
+      padding: 12px;
+    }
 
-.tile-title{
-  font-size:.78rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-}
+    .tile-title{
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
 
-.tile-desc{margin-top:6px;color:#4a423c}
+    .tile-desc{
+      font-size: 0.9rem;
+      color: #4a423c;
+      margin-top: 4px;
+    }
 
-/* MODAL */
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.65);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:1000;
-}
+    footer{
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      display:flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid #e2d8d0;
+      padding-top: 14px;
+    }
 
-.modal.open{display:flex}
+    /* MODAL */
+    .modal{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
 
-.modal-inner{
-  background:#fff;
-  max-width:900px;
-  width:90%;
-  border-radius:18px;
-  padding:18px;
-}
+    .modal[aria-hidden="false"]{ display:flex; }
 
-.modal-media{
-  aspect-ratio:1/1;
-  background:#000;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+    .modal-card{
+      background:#fff;
+      border-radius:18px;
+      max-width:900px;
+      width:100%;
+      overflow:hidden;
+    }
 
-.modal-media img,
-.modal-media video{
-  max-width:100%;
-  max-height:100%;
-}
+    .modal-top{
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #eee;
+    }
 
-.modal-controls{
-  display:flex;
-  justify-content:space-between;
-  margin-top:12px;
-}
+    .modal-media{
+      background:#111;
+      aspect-ratio:4/3;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
 
-footer{
-  margin-top:32px;
-  padding-top:16px;
-  border-top:1px solid #e2d8d0;
-  font-size:.74rem;
-  display:flex;
-  justify-content:space-between;
-}
-</style>
+    .modal-media img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+    }
+
+    .modal-controls{
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-top:1px solid #eee;
+    }
+
+    button{
+      padding:8px 14px;
+      border-radius:999px;
+      border:1px solid rgba(43,39,36,0.35);
+      background:transparent;
+      cursor:pointer;
+      text-transform:uppercase;
+      font-size:0.75rem;
+      letter-spacing:0.12em;
+    }
+  </style>
 </head>
 
 <body>
 <div class="page">
 
-<div class="topbar">
-  <div><a href="index.html">IATRIDIS DESIGN</a></div>
-  <div>Ceramic Art & Online Shop</div>
-</div>
+  <div class="topbar">
+    <div><a href="index.html">IATRIDIS DESIGN</a></div>
+    <div>Ceramic Art & Online Shop</div>
+  </div>
 
-<div class="header-card">
-  <div>
+  <div class="header-card">
+    <div class="kicker">Selected work</div>
     <h1>Gallery</h1>
-    <p class="sub">Click a piece to view more images or video.</p>
+    <p class="sub">One block per piece. Click to view more images.</p>
   </div>
-  <div>
-    <a class="btn" href="index.html">Home</a>
-    <a class="btn primary" href="#grid">View grid</a>
+
+  <div class="grid">
+
+    <!-- PLATE -->
+    <div class="tile js-piece" data-title="Plate" data-media="assets/images/plate-still.jpg">
+      <div class="tile-media">
+        <img src="assets/images/plate-still.jpg">
+      </div>
+      <div class="tile-body">
+        <div class="tile-title">Plate</div>
+        <div class="tile-desc">Stoneware, 2025</div>
+      </div>
+    </div>
+
+    <!-- LEAF PLATE -->
+    <div class="tile js-piece" data-title="Leaf Plate" data-media="assets/images/leaf-plate-still.jpg">
+      <div class="tile-media">
+        <img src="assets/images/leaf-plate-still.jpg">
+      </div>
+      <div class="tile-body">
+        <div class="tile-title">Leaf Plate</div>
+        <div class="tile-desc">Stoneware, 2025</div>
+      </div>
+    </div>
+
+    <!-- RAMEN (TWO IMAGES) -->
+    <div class="tile js-piece"
+         data-title="Ramen Bowl"
+         data-media="assets/images/ramen-still.jpg,assets/images/ramen-top-still.jpg">
+      <div class="tile-media">
+        <img src="assets/images/ramen-still.jpg">
+      </div>
+      <div class="tile-body">
+        <div class="tile-title">Ramen Bowl</div>
+        <div class="tile-desc">Stoneware, 2025</div>
+      </div>
+    </div>
+
+    <!-- BLUE JAR -->
+    <div class="tile js-piece" data-title="Blue Jar" data-media="assets/images/blue-jar-still.jpg">
+      <div class="tile-media">
+        <img src="assets/images/blue-jar-still.jpg">
+      </div>
+      <div class="tile-body">
+        <div class="tile-title">Blue Jar</div>
+        <div class="tile-desc">Ceramic, 2025</div>
+      </div>
+    </div>
+
+    <!-- FLOWER JAR -->
+    <div class="tile js-piece" data-title="Flower Jar" data-media="assets/images/flower-jar-still.jpg">
+      <div class="tile-media">
+        <img src="assets/images/flower-jar-still.jpg">
+      </div>
+      <div class="tile-body">
+        <div class="tile-title">Flower Jar</div>
+        <div class="tile-desc">Ceramic, 2025</div>
+      </div>
+    </div>
+
+    <!-- MATE -->
+    <div class="tile js-piece" data-title="Mate" data-media="assets/images/mate-still.jpg">
+      <div class="tile-media">
+        <img src="assets/images/mate-still.jpg">
+      </div>
+      <div class="tile-body">
+        <div class="tile-title">Mate</div>
+        <div class="tile-desc">Ceramic, 2025</div>
+      </div>
+    </div>
+
   </div>
-</div>
 
-<div class="grid" id="grid">
-
-<!-- TILE -->
-<div class="tile"
-  data-title="Stoneware Vessel"
-  data-media='[
-    {"type":"image","src":"assets/work/piece1-1.jpg"},
-    {"type":"image","src":"assets/work/piece1-2.jpg"},
-    {"type":"video","src":"assets/work/piece1.mp4"}
-  ]'>
-  <div class="tile-media">Image</div>
-  <div class="tile-body">
-    <div class="tile-title">Stoneware Vessel</div>
-    <div class="tile-desc">2025</div>
-  </div>
-</div>
-
-<!-- DUPLICATE TILE STRUCTURE FOR MORE PIECES -->
-
-</div>
-
-<footer>
-  <div>© <span id="y"></span> Iatridis Design</div>
-  <div><a href="#grid">Back to top</a></div>
-</footer>
-
+  <footer>
+    <div>© <span id="y"></span> Iatridis Design</div>
+    <div><a href="index.html">Home</a></div>
+  </footer>
 </div>
 
 <!-- MODAL -->
-<div class="modal" id="viewer">
-  <div class="modal-inner">
-    <div class="modal-media" id="modalMedia"></div>
-    <div class="modal-controls">
-      <button id="prev">←</button>
+<div class="modal" id="viewer" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div id="viewerTitle"></div>
       <button id="close">Close</button>
-      <button id="next">→</button>
+    </div>
+    <div class="modal-media" id="viewerMedia"></div>
+    <div class="modal-controls">
+      <button id="prev">Prev</button>
+      <button id="next">Next</button>
     </div>
   </div>
 </div>
 
 <script>
-document.getElementById("y").textContent = new Date().getFullYear();
+  document.getElementById("y").textContent = new Date().getFullYear();
 
-const modal = document.getElementById("viewer");
-const mediaBox = document.getElementById("modalMedia");
-let media = [], index = 0;
+  const modal = document.getElementById("viewer");
+  const media = document.getElementById("viewerMedia");
+  const title = document.getElementById("viewerTitle");
 
-document.querySelectorAll(".tile").forEach(tile=>{
-  tile.onclick = ()=>{
-    media = JSON.parse(tile.dataset.media);
-    index = 0;
-    show();
-    modal.classList.add("open");
-  };
-});
+  let items = [];
+  let index = 0;
 
-function show(){
-  mediaBox.innerHTML="";
-  const item = media[index];
-  if(item.type==="image"){
-    const img=document.createElement("img");
-    img.src=item.src;
-    mediaBox.appendChild(img);
-  } else {
-    const v=document.createElement("video");
-    v.src=item.src;
-    v.controls=true;
-    v.autoplay=true;
-    mediaBox.appendChild(v);
+  function show(){
+    media.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = items[index];
+    media.appendChild(img);
   }
-}
 
-document.getElementById("next").onclick=()=>{
-  index=(index+1)%media.length;
-  show();
-};
-document.getElementById("prev").onclick=()=>{
-  index=(index-1+media.length)%media.length;
-  show();
-};
-document.getElementById("close").onclick=()=>{
-  modal.classList.remove("open");
-  mediaBox.innerHTML="";
-};
+  document.querySelectorAll(".js-piece").forEach(tile=>{
+    tile.onclick = ()=>{
+      items = tile.dataset.media.split(",");
+      index = 0;
+      title.textContent = tile.dataset.title;
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+      show();
+    }
+  });
+
+  document.getElementById("close").onclick = ()=>{
+    modal.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  };
+
+  document.getElementById("next").onclick = ()=>{
+    if(index < items.length-1){ index++; show(); }
+  };
+
+  document.getElementById("prev").onclick = ()=>{
+    if(index > 0){ index--; show(); }
+  };
+
+  modal.onclick = e => { if(e.target === modal) document.getElementById("close").click(); }
 </script>
-
 </body>
 </html>
