@@ -6,11 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <style>
+    /* RESET */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root{
+      --clay-soft: #efe9e2;
+      --clay-warm: #d8c4b3;
       --ink-light: #6a5f55;
       --ink-dark: #2b2724;
+      --background: #f7f3ee;
       --card: #fefbf7;
       --border: rgba(164,150,138,0.45);
       --shadow: 0 12px 26px rgba(0,0,0,0.06);
@@ -20,6 +24,7 @@
       font-family: system-ui, sans-serif;
       background: radial-gradient(circle at 20% 0%, #f3ece5 0, #f7f3ee 40%, #faf8f5 100%);
       color: var(--ink-dark);
+      line-height: 1.6;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -30,26 +35,34 @@
       padding: 28px 18px 56px;
     }
 
+    /* TOP BAR */
     .topbar{
       display:flex;
       justify-content: space-between;
-      font-size: 0.75rem;
+      align-items:center;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.18em;
       color: var(--ink-light);
       margin-bottom: 18px;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
+    /* HEADER CARD */
     .header-card{
       padding: 26px 22px;
       border-radius: 24px;
       background: linear-gradient(135deg, #fefbf7 0, #f3e7dd 45%, #f8f4ef 100%);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      display:flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       margin-bottom: 22px;
     }
+
+    .title-wrap{ min-width: 240px; }
 
     .kicker{
       font-size: 0.75rem;
@@ -60,16 +73,65 @@
 
     h1{
       margin-top: 6px;
-      font-size: 2rem;
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
       text-transform: uppercase;
       letter-spacing: 0.18em;
     }
 
     .sub{
       margin-top: 8px;
-      max-width: 650px;
+      max-width: 680px;
       color: #4a423c;
       font-size: 0.95rem;
+    }
+
+    .nav-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .btn{
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-dark);
+      background: var(--ink-dark);
+      color: #f7f3ee;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display:inline-block;
+    }
+
+    .btn-outline{
+      background: transparent;
+      color: var(--ink-dark);
+      border-color: rgba(43,39,36,0.4);
+    }
+
+    /* GALLERY */
+    .gallery{ margin-top: 18px; }
+
+    .gallery-meta{
+      display:flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 2px 14px;
+    }
+
+    .gallery-label{
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ink-light);
+    }
+
+    .hint{
+      font-size: 0.85rem;
+      color: var(--ink-light);
     }
 
     .grid{
@@ -86,271 +148,662 @@
       .grid{ grid-template-columns: repeat(4, 1fr); }
     }
 
+    /* Tile card */
     .tile{
       border-radius: 18px;
       overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
+      transition: transform 180ms ease, box-shadow 180ms ease;
       cursor: pointer;
-      transition: transform 0.2s ease;
+      user-select: none;
     }
 
-    .tile:hover{ transform: translateY(-2px); }
+    .tile:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.08);
+    }
 
+    /* Thumbnail stays square (do NOT change) */
     .tile-media{
+      width: 100%;
       aspect-ratio: 1 / 1;
+      background:
+        radial-gradient(circle at 30% 25%, #ffffff 0, transparent 55%),
+        linear-gradient(135deg, #f3e9df 0, #f7f1ea 45%, #efe4da 100%);
     }
 
     .tile-media img{
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
+      object-fit: cover; /* keep thumb looking nice */
+      display:block;
     }
 
     .tile-body{
-      padding: 12px;
+      padding: 12px 12px 14px;
     }
 
     .tile-title{
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
+      color: var(--ink-dark);
     }
 
     .tile-desc{
+      margin-top: 6px;
       font-size: 0.9rem;
       color: #4a423c;
-      margin-top: 4px;
     }
 
     footer{
-      margin-top: 28px;
-      font-size: 0.75rem;
+      padding: 22px 4px 8px;
+      font-size: 0.74rem;
       color: var(--ink-light);
       display:flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 26px;
       border-top: 1px solid #e2d8d0;
-      padding-top: 14px;
     }
 
-    /* MODAL */
+    /* ---------------- MODAL ---------------- */
     .modal{
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.6);
       display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 16px;
+      z-index: 9999;
+      background: rgba(34, 30, 27, 0.55);
+      padding: 18px;
     }
-
-    .modal[aria-hidden="false"]{ display:flex; }
+    .modal[aria-hidden="false"]{ display: flex; align-items: center; justify-content: center; }
 
     .modal-card{
-      background:#fff;
-      border-radius:18px;
-      max-width:900px;
-      width:100%;
-      overflow:hidden;
+      width: min(980px, 100%);
+      height: min(86vh, 820px);
+      background: #fffaf4;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    .modal-top{
-      padding:12px 14px;
+    .modal-head{
       display:flex;
-      justify-content:space-between;
       align-items:center;
-      border-bottom:1px solid #eee;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      background: #fffaf4;
+      gap: 10px;
     }
 
+    .modal-title{
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-dark);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70%;
+    }
+
+    .modal-close{
+      border: 1px solid rgba(43,39,36,0.35);
+      background: transparent;
+      border-radius: 999px;
+      padding: 8px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: var(--ink-dark);
+    }
+
+    /* Media area */
     .modal-media{
-      background:#111;
-      aspect-ratio:4/3;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #faf7f3;
+      padding: 14px;
+      max-height: calc(100vh - 140px); /* mobile safety */
+      position: relative;
+      overflow: hidden;
+      touch-action: none; /* enables custom pan/pinch */
+    }
+
+    /* wrapper for transforms (pan/zoom) */
+    .zoom-wrap{
+      width: 100%;
+      height: 100%;
       display:flex;
       align-items:center;
       justify-content:center;
+      transform-origin: center center;
+      will-change: transform;
     }
 
     .modal-media img{
-      width:100%;
-      height:100%;
-      object-fit:contain;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain; /* IMPORTANT: no cropping, no distortion */
+      display:block;
+      user-select: none;
+      -webkit-user-drag: none;
+      background: transparent;
     }
 
-    .modal-controls{
-      padding:12px;
+    .modal-foot{
       display:flex;
-      justify-content:space-between;
       align-items:center;
-      border-top:1px solid #eee;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      background: #fffaf4;
+      gap: 10px;
     }
 
-    button{
-      padding:8px 14px;
-      border-radius:999px;
-      border:1px solid rgba(43,39,36,0.35);
-      background:transparent;
-      cursor:pointer;
-      text-transform:uppercase;
-      font-size:0.75rem;
-      letter-spacing:0.12em;
+    .nav-btn{
+      border: 1px solid rgba(43,39,36,0.35);
+      background: transparent;
+      border-radius: 999px;
+      padding: 9px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: var(--ink-dark);
+      min-width: 92px;
+    }
+
+    .nav-center{
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    .nav-btn:disabled{
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Small helper bubble */
+    .zoom-hint{
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      font-size: 0.78rem;
+      color: rgba(43,39,36,0.65);
+      background: rgba(255,250,244,0.85);
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 6px 10px;
+      border-radius: 999px;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @media (max-width: 520px){
+      .modal{ padding: 10px; }
+      .modal-card{ height: min(88vh, 820px); }
+      .modal-title{ max-width: 62%; }
+      .zoom-hint{ font-size: 0.74rem; }
     }
   </style>
 </head>
 
 <body>
-<div class="page">
+  <div class="page">
 
-  <div class="topbar">
-    <div><a href="index.html">IATRIDIS DESIGN</a></div>
-    <div>Ceramic Art & Online Shop</div>
+    <div class="topbar">
+      <div><a href="index.html">IATRIDIS DESIGN</a></div>
+      <div>Ceramic Art &amp; Online Shop</div>
+    </div>
+
+    <div class="header-card">
+      <div class="title-wrap">
+        <div class="kicker">Selected work</div>
+        <h1>Gallery</h1>
+        <p class="sub">Click to see more.</p>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="index.html">Home</a>
+        <a class="btn" href="#grid">View grid</a>
+      </div>
+    </div>
+
+    <section class="gallery" id="grid">
+      <div class="gallery-meta">
+        <div class="gallery-label">Work</div>
+        <div class="hint">One block per piece. Click a piece to view more images.</div>
+      </div>
+
+      <div class="grid">
+        <!-- PLATE -->
+        <div class="tile js-piece"
+             data-title="Plate"
+             data-desc="Earthenware, 2025"
+             data-media="assets/images/plate-still.jpg">
+          <div class="tile-media">
+            <img src="assets/images/plate-still.jpg" alt="Plate">
+          </div>
+          <div class="tile-body">
+            <div class="tile-title">Plate</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+
+        <!-- LEAF PLATE (NOTE: your filename has a capital P: leaf-Plate-still.jpg) -->
+        <div class="tile js-piece"
+             data-title="Leaf Plate"
+             data-desc="Earthenware, 2025"
+             data-media="assets/images/leaf-Plate-still.jpg">
+          <div class="tile-media">
+            <img src="assets/images/leaf-Plate-still.jpg" alt="Leaf Plate">
+          </div>
+          <div class="tile-body">
+            <div class="tile-title">Leaf Plate</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+
+        <!-- RAMEN BOWL (2 images in one piece) -->
+        <div class="tile js-piece"
+             data-title="Ramen Bowl"
+             data-desc="Earthenware, 2025"
+             data-media="assets/images/ramen-still.jpg,assets/images/ramen-top-still.jpg">
+          <div class="tile-media">
+            <img src="assets/images/ramen-still.jpg" alt="Ramen Bowl">
+          </div>
+          <div class="tile-body">
+            <div class="tile-title">Ramen Bowl</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+
+        <!-- BLUE JAR -->
+        <div class="tile js-piece"
+             data-title="Blue Jar"
+             data-desc="Earthenware, 2025"
+             data-media="assets/images/blue-jar-still.jpg">
+          <div class="tile-media">
+            <img src="assets/images/blue-jar-still.jpg" alt="Blue Jar">
+          </div>
+          <div class="tile-body">
+            <div class="tile-title">Blue Jar</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+
+        <!-- FLOWER JAR -->
+        <div class="tile js-piece"
+             data-title="Flower Jar"
+             data-desc="Earthenware, 2025"
+             data-media="assets/images/flower-jar-still.jpg">
+          <div class="tile-media">
+            <img src="assets/images/flower-jar-still.jpg" alt="Flower Jar">
+          </div>
+          <div class="tile-body">
+            <div class="tile-title">Flower Jar</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+
+        <!-- MATE (NOTE: your filename has a capital S: mate-Still.jpg) -->
+        <div class="tile js-piece"
+             data-title="Mate"
+             data-desc="Earthenware, 2025"
+             data-media="assets/images/mate-Still.jpg">
+          <div class="tile-media">
+            <img src="assets/images/mate-Still.jpg" alt="Mate">
+          </div>
+          <div class="tile-body">
+            <div class="tile-title">Mate</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Iatridis Design</div>
+      <div><a href="index.html">Home</a> • <a href="#grid">Back to top</a></div>
+    </footer>
   </div>
 
-  <div class="header-card">
-    <div class="kicker">Selected work</div>
-    <h1>Gallery</h1>
-    <p class="sub">One block per piece. Click to view more images.</p>
+  <!-- MODAL VIEWER -->
+  <div class="modal" id="viewer" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Gallery viewer">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Piece</div>
+        <button class="modal-close" id="modalClose" type="button">Close</button>
+      </div>
+
+      <div class="modal-media" id="modalMedia">
+        <div class="zoom-wrap" id="zoomWrap">
+          <img id="modalImg" alt="">
+        </div>
+        <div class="zoom-hint" id="zoomHint">Swipe left/right • Pinch to zoom</div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="nav-btn" id="prevBtn" type="button">Prev</button>
+        <div class="nav-center" id="counter">1 / 1</div>
+        <button class="nav-btn" id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
   </div>
 
-  <div class="grid">
+  <script>
+    // Footer year
+    document.getElementById("y").textContent = new Date().getFullYear();
 
-    <!-- PLATE -->
-    <div class="tile js-piece" data-title="Plate" data-media="assets/images/plate-still.jpg">
-      <div class="tile-media">
-        <img src="assets/images/plate-still.jpg">
-      </div>
-      <div class="tile-body">
-        <div class="tile-title">Plate</div>
-        <div class="tile-desc">Stoneware, 2025</div>
-      </div>
-    </div>
+    // --------- Modal + gallery state ----------
+    const viewer = document.getElementById("viewer");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalImg = document.getElementById("modalImg");
+    const modalMedia = document.getElementById("modalMedia");
+    const zoomWrap = document.getElementById("zoomWrap");
+    const zoomHint = document.getElementById("zoomHint");
 
-    <!-- LEAF PLATE -->
-    <div class="tile js-piece" data-title="Leaf Plate" data-media="assets/images/leaf-plate-still.jpg">
-      <div class="tile-media">
-        <img src="assets/images/leaf-plate-still.jpg">
-      </div>
-      <div class="tile-body">
-        <div class="tile-title">Leaf Plate</div>
-        <div class="tile-desc">Stoneware, 2025</div>
-      </div>
-    </div>
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const counter = document.getElementById("counter");
+    const closeBtn = document.getElementById("modalClose");
 
-    <!-- RAMEN (TWO IMAGES) -->
-    <div class="tile js-piece"
-         data-title="Ramen Bowl"
-         data-media="assets/images/ramen-still.jpg,assets/images/ramen-top-still.jpg">
-      <div class="tile-media">
-        <img src="assets/images/ramen-still.jpg">
-      </div>
-      <div class="tile-body">
-        <div class="tile-title">Ramen Bowl</div>
-        <div class="tile-desc">Stoneware, 2025</div>
-      </div>
-    </div>
+    const tiles = Array.from(document.querySelectorAll(".js-piece"));
 
-    <!-- BLUE JAR -->
-    <div class="tile js-piece" data-title="Blue Jar" data-media="assets/images/blue-jar-still.jpg">
-      <div class="tile-media">
-        <img src="assets/images/blue-jar-still.jpg">
-      </div>
-      <div class="tile-body">
-        <div class="tile-title">Blue Jar</div>
-        <div class="tile-desc">Ceramic, 2025</div>
-      </div>
-    </div>
+    let activePiece = null;       // { title, desc, media: [] }
+    let activeIndex = 0;
 
-    <!-- FLOWER JAR -->
-    <div class="tile js-piece" data-title="Flower Jar" data-media="assets/images/flower-jar-still.jpg">
-      <div class="tile-media">
-        <img src="assets/images/flower-jar-still.jpg">
-      </div>
-      <div class="tile-body">
-        <div class="tile-title">Flower Jar</div>
-        <div class="tile-desc">Ceramic, 2025</div>
-      </div>
-    </div>
+    // --------- Zoom/Pan state (pointer-based: supports mobile pinch) ----------
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
 
-    <!-- MATE -->
-    <div class="tile js-piece" data-title="Mate" data-media="assets/images/mate-still.jpg">
-      <div class="tile-media">
-        <img src="assets/images/mate-still.jpg">
-      </div>
-      <div class="tile-body">
-        <div class="tile-title">Mate</div>
-        <div class="tile-desc">Ceramic, 2025</div>
-      </div>
-    </div>
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 4;
 
-  </div>
+    const pointers = new Map(); // pointerId -> {x,y}
+    let startDist = 0;
+    let startScale = 1;
+    let startMid = {x:0, y:0};
+    let startTx = 0;
+    let startTy = 0;
 
-  <footer>
-    <div>© <span id="y"></span> Iatridis Design</div>
-    <div><a href="index.html">Home</a></div>
-  </footer>
-</div>
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
 
-<!-- MODAL -->
-<div class="modal" id="viewer" aria-hidden="true">
-  <div class="modal-card">
-    <div class="modal-top">
-      <div id="viewerTitle"></div>
-      <button id="close">Close</button>
-    </div>
-    <div class="modal-media" id="viewerMedia"></div>
-    <div class="modal-controls">
-      <button id="prev">Prev</button>
-      <button id="next">Next</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  document.getElementById("y").textContent = new Date().getFullYear();
-
-  const modal = document.getElementById("viewer");
-  const media = document.getElementById("viewerMedia");
-  const title = document.getElementById("viewerTitle");
-
-  let items = [];
-  let index = 0;
-
-  function show(){
-    media.innerHTML = "";
-    const img = document.createElement("img");
-    img.src = items[index];
-    media.appendChild(img);
-  }
-
-  document.querySelectorAll(".js-piece").forEach(tile=>{
-    tile.onclick = ()=>{
-      items = tile.dataset.media.split(",");
-      index = 0;
-      title.textContent = tile.dataset.title;
-      modal.setAttribute("aria-hidden","false");
-      document.body.style.overflow = "hidden";
-      show();
+    function applyTransform(){
+      zoomWrap.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
     }
-  });
 
-  document.getElementById("close").onclick = ()=>{
-    modal.setAttribute("aria-hidden","true");
-    document.body.style.overflow = "";
-  };
+    function resetZoom(){
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+    }
 
-  document.getElementById("next").onclick = ()=>{
-    if(index < items.length-1){ index++; show(); }
-  };
+    function setImage(src, alt){
+      // Reset zoom every time the user changes image
+      resetZoom();
 
-  document.getElementById("prev").onclick = ()=>{
-    if(index > 0){ index--; show(); }
-  };
+      // Load image
+      modalImg.src = src;
+      modalImg.alt = alt || "";
 
-  modal.onclick = e => { if(e.target === modal) document.getElementById("close").click(); }
-</script>
+      // Update controls
+      counter.textContent = `${activeIndex + 1} / ${activePiece.media.length}`;
+      prevBtn.disabled = activeIndex === 0;
+      nextBtn.disabled = activeIndex === activePiece.media.length - 1;
+
+      // Hint: show only if multiple images OR zoom allowed
+      zoomHint.style.opacity = "1";
+      clearTimeout(setImage._hintTimer);
+      setImage._hintTimer = setTimeout(() => {
+        zoomHint.style.opacity = "0";
+      }, 2200);
+    }
+
+    function openViewer(piece){
+      activePiece = piece;
+      activeIndex = 0;
+
+      modalTitle.textContent = piece.title || "Piece";
+      viewer.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      setImage(activePiece.media[activeIndex], activePiece.title);
+      // Focus for accessibility
+      closeBtn.focus();
+    }
+
+    function closeViewer(){
+      viewer.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      activePiece = null;
+      activeIndex = 0;
+      resetZoom();
+    }
+
+    function nextImage(){
+      if (!activePiece) return;
+      if (activeIndex < activePiece.media.length - 1){
+        activeIndex++;
+        setImage(activePiece.media[activeIndex], activePiece.title);
+      }
+    }
+
+    function prevImage(){
+      if (!activePiece) return;
+      if (activeIndex > 0){
+        activeIndex--;
+        setImage(activePiece.media[activeIndex], activePiece.title);
+      }
+    }
+
+    // --------- Build piece objects from tiles ----------
+    function parseMedia(str){
+      return (str || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    tiles.forEach(tile => {
+      tile.addEventListener("click", () => {
+        const piece = {
+          title: tile.getAttribute("data-title") || "",
+          desc: tile.getAttribute("data-desc") || "",
+          media: parseMedia(tile.getAttribute("data-media"))
+        };
+        if (!piece.media.length) return;
+        openViewer(piece);
+      });
+    });
+
+    // Buttons
+    prevBtn.addEventListener("click", prevImage);
+    nextBtn.addEventListener("click", nextImage);
+    closeBtn.addEventListener("click", closeViewer);
+
+    // Close on background click (outside card)
+    viewer.addEventListener("click", (e) => {
+      if (e.target === viewer) closeViewer();
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (viewer.getAttribute("aria-hidden") === "true") return;
+
+      if (e.key === "Escape") closeViewer();
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    });
+
+    // --------- Swipe left/right (mobile) ----------
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+
+    function onSwipeStart(x, y){
+      touchStartX = x;
+      touchStartY = y;
+      touchStartTime = Date.now();
+    }
+
+    function onSwipeEnd(x, y){
+      const dx = x - touchStartX;
+      const dy = y - touchStartY;
+      const dt = Date.now() - touchStartTime;
+
+      // Only when not zoomed in (otherwise pan should win)
+      if (scale > 1.02) return;
+
+      // Basic swipe heuristic
+      const absX = Math.abs(dx);
+      const absY = Math.abs(dy);
+
+      if (dt > 700) return;          // too slow
+      if (absX < 40) return;         // too short
+      if (absY > 80) return;         // too vertical
+      if (absY > absX) return;       // mostly vertical
+
+      if (dx < 0) nextImage();
+      else prevImage();
+    }
+
+    // We'll use Pointer Events for both swipe + pinch
+    modalMedia.addEventListener("pointerdown", (e) => {
+      if (viewer.getAttribute("aria-hidden") === "true") return;
+
+      modalMedia.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      // First pointer: start swipe baseline
+      if (pointers.size === 1){
+        onSwipeStart(e.clientX, e.clientY);
+        startTx = tx;
+        startTy = ty;
+      }
+
+      // Second pointer: start pinch baseline
+      if (pointers.size === 2){
+        const pts = Array.from(pointers.values());
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        startDist = Math.hypot(dx, dy);
+        startScale = scale;
+
+        startMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        startTx = tx;
+        startTy = ty;
+      }
+    });
+
+    modalMedia.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      // Pinch zoom (2 pointers)
+      if (pointers.size === 2){
+        const pts = Array.from(pointers.values());
+        const dx = pts[1].x - pts[0].x;
+        const dy = pts[1].y - pts[0].y;
+        const dist = Math.hypot(dx, dy);
+
+        if (startDist > 0){
+          const nextScale = clamp(startScale * (dist / startDist), MIN_SCALE, MAX_SCALE);
+
+          // Keep midpoint stable (simple approach)
+          const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+          const mdx = mid.x - startMid.x;
+          const mdy = mid.y - startMid.y;
+
+          scale = nextScale;
+          tx = startTx + mdx;
+          ty = startTy + mdy;
+
+          applyTransform();
+        }
+        return;
+      }
+
+      // Pan (1 pointer) only when zoomed in
+      if (pointers.size === 1 && scale > 1.02){
+        const p = pointers.get(e.pointerId);
+        const dx = p.x - touchStartX;
+        const dy = p.y - touchStartY;
+
+        tx = startTx + dx;
+        ty = startTy + dy;
+
+        applyTransform();
+      }
+    });
+
+    modalMedia.addEventListener("pointerup", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+
+      // When ending a 1-pointer interaction and not zoomed, treat as swipe end
+      const p = pointers.get(e.pointerId);
+      pointers.delete(e.pointerId);
+
+      if (pointers.size === 0){
+        onSwipeEnd(p.x, p.y);
+        startDist = 0;
+      }
+
+      // If one pointer remains, reset baselines for panning
+      if (pointers.size === 1){
+        const remaining = Array.from(pointers.values())[0];
+        onSwipeStart(remaining.x, remaining.y);
+        startTx = tx;
+        startTy = ty;
+        startDist = 0;
+      }
+    });
+
+    modalMedia.addEventListener("pointercancel", (e) => {
+      pointers.delete(e.pointerId);
+      if (pointers.size === 0){
+        startDist = 0;
+      }
+    });
+
+    // Optional: double-click / double-tap to zoom toggle (works desktop + mobile)
+    let lastTap = 0;
+    modalMedia.addEventListener("click", (e) => {
+      // Don't interfere if modal hidden
+      if (viewer.getAttribute("aria-hidden") === "true") return;
+
+      const now = Date.now();
+      if (now - lastTap < 280){
+        // Toggle zoom
+        if (scale > 1.02){
+          resetZoom();
+        } else {
+          scale = 2;
+          tx = 0;
+          ty = 0;
+          applyTransform();
+        }
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    });
+  </script>
 </body>
 </html>
