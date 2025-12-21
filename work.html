@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Iatridis Design – Work</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root{
+      --clay-soft: #efe9e2;
+      --clay-warm: #d8c4b3;
+      --ink-light: #6a5f55;
+      --ink-dark: #2b2724;
+      --background: #f7f3ee;
+      --card: #fefbf7;
+      --border: rgba(164,150,138,0.45);
+      --shadow: 0 12px 26px rgba(0,0,0,0.06);
+    }
+
+    body{
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #f3ece5 0, #f7f3ee 40%, #faf8f5 100%);
+      color: var(--ink-dark);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    /* TOP BAR */
+    .topbar{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+    }
+
+    /* HEADER CARD */
+    .header-card{
+      padding: 26px 22px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fefbf7 0, #f3e7dd 45%, #f8f4ef 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display:flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .title-wrap{
+      min-width: 240px;
+    }
+
+    .kicker{
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--ink-light);
+    }
+
+    h1{
+      margin-top: 6px;
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .sub{
+      margin-top: 8px;
+      max-width: 680px;
+      color: #4a423c;
+      font-size: 0.95rem;
+    }
+
+    .nav-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+
+    .btn{
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-dark);
+      background: var(--ink-dark);
+      color: #f7f3ee;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      display:inline-block;
+    }
+
+    .btn-outline{
+      background: transparent;
+      color: var(--ink-dark);
+      border-color: rgba(43,39,36,0.4);
+    }
+
+    /* GALLERY */
+    .gallery{
+      margin-top: 18px;
+    }
+
+    .gallery-meta{
+      display:flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 2px 14px;
+    }
+
+    .gallery-label{
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--ink-light);
+    }
+
+    .hint{
+      font-size: 0.85rem;
+      color: var(--ink-light);
+    }
+
+    .grid{
+      display:grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 700px){
+      .grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 980px){
+      .grid{ grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Square tiles */
+    .tile{
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .tile:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.08);
+    }
+
+    .tile-media{
+      width: 100%;
+      aspect-ratio: 1 / 1; /* makes perfect squares */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(circle at 30% 25%, #ffffff 0, transparent 55%),
+        linear-gradient(135deg, #f3e9df 0, #f7f1ea 45%, #efe4da 100%);
+      color: rgba(43,39,36,0.55);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tile-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .tile-body{
+      padding: 12px 12px 14px;
+    }
+
+    .tile-title{
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-dark);
+    }
+
+    .tile-desc{
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: #4a423c;
+    }
+
+    footer{
+      padding: 22px 4px 8px;
+      font-size: 0.74rem;
+      color: var(--ink-light);
+      display:flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+      border-top: 1px solid #e2d8d0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <div class="topbar">
+      <div><a href="index.html">IATRIDIS DESIGN</a></div>
+      <div>Ceramic Art &amp; Online Shop</div>
+    </div>
+
+    <div class="header-card">
+      <div class="title-wrap">
+        <div class="kicker">Selected work</div>
+        <h1>Gallery</h1>
+        <p class="sub">
+          A simple grid of pieces. Tap any image to view details later (we can add that next).
+        </p>
+      </div>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="index.html">Home</a>
+        <a class="btn" href="#grid">View grid</a>
+      </div>
+    </div>
+
+    <section class="gallery" id="grid">
+      <div class="gallery-meta">
+        <div class="gallery-label">Work</div>
+        <div class="hint">Replace placeholders with your images when ready.</div>
+      </div>
+
+      <div class="grid">
+        <!-- TILE 1 -->
+        <div class="tile">
+          <div class="tile-media">Image 01</div>
+          <div class="tile-body">
+            <div class="tile-title">Piece title</div>
+            <div class="tile-desc">Stoneware, 2025</div>
+          </div>
+        </div>
+
+        <!-- TILE 2 -->
+        <div class="tile">
+          <div class="tile-media">Image 02</div>
+          <div class="tile-body">
+            <div class="tile-title">Piece title</div>
+            <div class="tile-desc">Earthenware, 2025</div>
+          </div>
+        </div>
+
+        <!-- TILE 3 -->
+        <div class="tile">
+          <div class="tile-media">Image 03</div>
+          <div class="tile-body">
+            <div class="tile-title">Piece title</div>
+            <div class="tile-desc">Porcelain, 2025</div>
+          </div>
+        </div>
+
+        <!-- TILE 4 -->
+        <div class="tile">
+          <div class="tile-media">Image 04</div>
+          <div class="tile-body">
+            <div class="tile-title">Piece title</div>
+            <div class="tile-desc">Mixed glaze tests</div>
+          </div>
+        </div>
+
+        <!-- Duplicate tiles as needed -->
+        <div class="tile"><div class="tile-media">Image 05</div><div class="tile-body"><div class="tile-title">Piece title</div><div class="tile-desc">Details</div></div></div>
+        <div class="tile"><div class="tile-media">Image 06</div><div class="tile-body"><div class="tile-title">Piece title</div><div class="tile-desc">Details</div></div></div>
+        <div class="tile"><div class="tile-media">Image 07</div><div class="tile-body"><div class="tile-title">Piece title</div><div class="tile-desc">Details</div></div></div>
+        <div class="tile"><div class="tile-media">Image 08</div><div class="tile-body"><div class="tile-title">Piece title</div><div class="tile-desc">Details</div></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Iatridis Design</div>
+      <div><a href="index.html">Home</a> • <a href="#grid">Back to top</a></div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
