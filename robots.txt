@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iatridisdesign.com/sitemap.xml

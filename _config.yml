@@ -1,0 +1,5 @@
+# GitHub Pages settings. Keeps full-size photos and helper scripts off the live site.
+exclude:
+  - assets/originals
+  - scripts
+  - README.md
