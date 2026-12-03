@@ -19,6 +19,7 @@ mkdir -p "$OUT"
 shopt -s nullglob nocaseglob
 for f in "$SRC"/*.jpg "$SRC"/*.jpeg "$SRC"/*.png "$SRC"/*.heic; do
   name=$(basename "${f%.*}" | tr '[:upper:]' '[:lower:]')
+  [ "$name" = logo-bw-2 ] && continue      # unused (mostly blank) image
   for size in 1600 800; do
     suffix=""; [ "$size" = 800 ] && suffix="-sm"
     dest="$OUT/$name$suffix.webp"
