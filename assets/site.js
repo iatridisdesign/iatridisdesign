@@ -189,11 +189,74 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
   });
 
+  /* ── Commission concept sketch (Contact page) ──
+     Sends the visitor's description, wrapped in a fixed pottery prompt, to the free
+     Pollinations.ai image service and shows the picture. Nothing is stored. */
+  const concept = (() => {
+    const form = document.querySelector("[data-concept]");
+    if (!form) return null;
+    const box = document.querySelector(".concept-result");
+    const frame = box.querySelector(".concept-frame");
+    const img = frame.querySelector("img");
+    const status = frame.querySelector(".concept-status");
+    const actions = box.querySelector(".concept-actions");
+    const again = box.querySelector("[data-concept-again]");
+    const send = box.querySelector("[data-concept-send]");
+    const button = form.querySelector("button[type=submit]");
+    const field = form.querySelector("textarea");
+    let state = "idle", desc = "", url = "";
+
+    // Keep it short and plain, and always about a ceramic piece
+    const clean = (s) => s.replace(/https?:\/\/\S+/g, "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+    const promptFor = (d) =>
+      `A single handmade ceramic piece: ${d}. Wheel-thrown artisan pottery, rich hand-applied glaze with natural drips and variation, ` +
+      `studio product photo, soft natural window light, plain warm neutral background, centered, no text, no people`;
+
+    function paint() {
+      frame.classList.toggle("loading", state === "loading");
+      status.hidden = state === "done";
+      img.hidden = state !== "done";
+      actions.hidden = state !== "done";
+      button.disabled = state === "loading";
+      status.textContent = t({ idle: "Your concept will appear here.", loading: "Shaping your concept… this takes about 10 seconds.", error: "That didn't work. Please try again in a moment." }[state] || "");
+      again.textContent = t("Try another");
+      send.textContent = t("Send this concept");
+      img.alt = desc ? t("AI concept sketch: {d}", { d: desc }) : "";
+      if (state === "done") {
+        send.href = `mailto:${SITE.email}?subject=${encodeURIComponent(t("Commission concept"))}&body=${encodeURIComponent(
+          t("Hello,\n\nI'd love a commission like this:\n\n{d}\n\nConcept sketch: {u}\n\n", { d: desc, u: url }))}`;
+      }
+    }
+
+    function generate() {
+      if (!desc) return;
+      const seed = Math.floor(Math.random() * 1e9);
+      url = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFor(desc))}?width=768&height=768&seed=${seed}&safe=true&nologo=true`;
+      state = "loading"; paint();
+      const probe = new Image();
+      const timer = setTimeout(() => { probe.src = ""; state = "error"; paint(); }, 60000);
+      probe.onload = () => { clearTimeout(timer); img.src = url; state = "done"; paint(); };
+      probe.onerror = () => { clearTimeout(timer); state = "error"; paint(); };
+      probe.src = url;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      desc = clean(field.value);
+      if (desc.length < 3) { field.focus(); return; }
+      generate();
+    });
+    again.addEventListener("click", generate);
+    paint();
+    return { paint };
+  })();
+
   /* ── Re-render when the visitor switches language ── */
   I18N.onChange(() => {
     renderGrids();
     markExplore();
     labelLightbox();
     if (piece && lb.classList.contains("open")) fillText();
+    if (concept) concept.paint();
   });
 })();

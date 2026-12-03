@@ -130,6 +130,27 @@
     "Join the list →": ["Unirme a la lista →", "Entrar na lista →"],
     "Commission inquiry": ["Consulta por encargo", "Pedido de encomenda"],
 
+    // ── Contact: commission concept sketch
+    "Dream up a commission.": ["Imagina tu encargo.", "Imagine sua encomenda."],
+    "Describe the piece you have in mind and get a quick sketch to start the conversation.":
+      ["Describe la pieza que tienes en mente y recibe un boceto rápido para empezar a conversar.", "Descreva a peça que você imagina e receba um esboço rápido para começar a conversa."],
+    "What would you like made?": ["¿Qué te gustaría encargar?", "O que você gostaria de encomendar?"],
+    "A large serving bowl in a plum speckle glaze, with a wavy rim":
+      ["Una fuente grande con esmalte ciruela moteado y borde ondulado", "Uma travessa grande com esmalte ameixa pintado e borda ondulada"],
+    "Create concept": ["Crear boceto", "Criar esboço"],
+    "Your description is sent to Pollinations.ai, a free image service, to make the picture. Concepts are rough AI sketches, not previews of the finished piece.":
+      ["Tu descripción se envía a Pollinations.ai, un servicio gratuito de imágenes, para crear el dibujo. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.",
+       "Sua descrição é enviada ao Pollinations.ai, um serviço gratuito de imagens, para criar a imagem. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
+    "Your concept will appear here.": ["Tu boceto aparecerá aquí.", "Seu esboço vai aparecer aqui."],
+    "Shaping your concept… this takes about 10 seconds.": ["Dando forma a tu boceto… tarda unos 10 segundos.", "Dando forma ao seu esboço… leva uns 10 segundos."],
+    "That didn't work. Please try again in a moment.": ["No funcionó. Vuelve a intentarlo en un momento.", "Não funcionou. Tente de novo em instantes."],
+    "Try another": ["Probar otro", "Tentar outro"],
+    "Send this concept": ["Enviar este boceto", "Enviar este esboço"],
+    "AI concept sketch: {d}": ["Boceto con IA: {d}", "Esboço com IA: {d}"],
+    "Commission concept": ["Boceto de encargo", "Esboço de encomenda"],
+    "Hello,\n\nI'd love a commission like this:\n\n{d}\n\nConcept sketch: {u}\n\n":
+      ["Hola:\n\nMe encantaría encargar algo así:\n\n{d}\n\nBoceto: {u}\n\n", "Olá,\n\nEu adoraria encomendar algo assim:\n\n{d}\n\nEsboço: {u}\n\n"],
+
     // ── 404
     "This page cracked in the kiln.": ["Esta página se rajó en el horno.", "Esta página rachou no forno."],
     "The page you're looking for doesn't exist or has moved.": ["La página que buscas no existe o cambió de lugar.", "A página que você procura não existe ou mudou de lugar."],
@@ -212,12 +233,13 @@
       n.nodeValue = lead + t(key) + trail;
     }
 
-    document.querySelectorAll("[alt], [aria-label], a[href^='mailto:']").forEach((el) => {
+    document.querySelectorAll("[alt], [aria-label], [placeholder], a[href^='mailto:']").forEach((el) => {
       if (el.closest(SKIP)) return;
-      if (!origAttr.has(el)) origAttr.set(el, { alt: el.getAttribute("alt"), aria: el.getAttribute("aria-label"), href: el.getAttribute("href") });
+      if (!origAttr.has(el)) origAttr.set(el, { alt: el.getAttribute("alt"), aria: el.getAttribute("aria-label"), ph: el.getAttribute("placeholder"), href: el.getAttribute("href") });
       const o = origAttr.get(el);
       if (o.alt && STR[o.alt]) el.setAttribute("alt", t(o.alt));
       if (o.aria && STR[o.aria]) el.setAttribute("aria-label", t(o.aria));
+      if (o.ph && STR[o.ph]) el.setAttribute("placeholder", t(o.ph));
       if (o.href && o.href.startsWith("mailto:") && o.href.includes("subject=")) {
         const u = o.href.split("?"), params = new URLSearchParams(u[1]);
         const subj = params.get("subject");
