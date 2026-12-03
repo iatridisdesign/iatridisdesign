@@ -20,6 +20,9 @@
     price       number, e.g. 65   (leave null to show "Price on request")
     buyLink     a Stripe Payment Link or Shopify checkout URL. When set, the
                 Shop shows a "Buy" button; when "", it shows "Inquire" (email).
+    es / pt     Spanish and Portuguese title and description. Leave one out and
+                that language shows the English text instead. Sizes translate
+                "tall" and "across" automatically.
 
   To add new photos: put the full-size file in assets/originals/,
   run   bash scripts/optimize-images.sh   and use its name in "images".
@@ -44,6 +47,8 @@ window.PIECES = [
     status: "available",
     price: 120,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Jarrón Atardecer", description: "Un cuerpo lila suave que se entibia en ámbar y se quiebra en chorreados rojo óxido hacia la base." },
+    pt: { title: "Vaso Pôr do Sol", description: "Um corpo lilás suave que aquece em âmbar e se desfaz em escorridos vermelho-ferrugem na base." },
   },
   {
     id: "plum-jar",
@@ -57,6 +62,8 @@ window.PIECES = [
     status: "available",
     price: 85,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Vasija Ciruela", description: "Esmalte ciruela profundo salpicado de motas verde pálido sobre un pie de arcilla al natural. Firmada en la base." },
+    pt: { title: "Pote Ameixa", description: "Esmalte ameixa profundo salpicado de pintas verde-claras sobre um pé de argila crua. Assinado na base." },
   },
   {
     id: "drip-vase",
@@ -70,6 +77,8 @@ window.PIECES = [
     status: "available",
     price: 78,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Jarrón Chorreado Medianoche", description: "Esmalte azul oscuro vertido sobre el hombro, que corre en largos chorreados por un cuerpo gris." },
+    pt: { title: "Vaso Escorrido Meia-Noite", description: "Esmalte azul-escuro derramado sobre o ombro, escorrendo em longas gotas por um corpo cinza." },
   },
   {
     id: "teal-jar",
@@ -83,6 +92,8 @@ window.PIECES = [
     status: "available",
     price: 80,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Vasija Verde Azulado", description: "Capas de esmalte verde azulado sobre una franja oscura en el pie." },
+    pt: { title: "Pote Azul-Petróleo", description: "Camadas de esmalte azul-petróleo sobre uma faixa escura no pé." },
   },
   {
     id: "midnight-cup",
@@ -96,6 +107,8 @@ window.PIECES = [
     status: "available",
     price: 45,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Vaso Cielo Nocturno", description: "Azul profundo con motas claras y burbujeantes que caen como lluvia. Gres al natural en el pie." },
+    pt: { title: "Copo Céu Noturno", description: "Azul profundo com pintas claras e borbulhantes que caem como chuva. Grés cru no pé." },
   },
   {
     id: "splatter-cup",
@@ -109,6 +122,8 @@ window.PIECES = [
     status: "available",
     price: 32,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Vaso Salpicado", description: "Negro salpicado libremente sobre un esmalte blanco cremoso, con un suave pellizco en el borde." },
+    pt: { title: "Copo Respingado", description: "Preto respingado livremente sobre um esmalte branco cremoso, com um leve beliscão na borda." },
   },
   {
     id: "espresso-cup",
@@ -122,6 +137,8 @@ window.PIECES = [
     status: "available",
     price: 34,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Taza de Espresso", description: "Esmalte marrón oscuro brillante que se detiene justo antes del pie de arcilla al natural y deja un solo chorreado largo." },
+    pt: { title: "Xícara de Espresso", description: "Esmalte marrom-escuro brilhante que para pouco antes do pé de argila crua, deixando uma única gota longa." },
   },
   {
     id: "leaf-plate",
@@ -135,6 +152,8 @@ window.PIECES = [
     status: "available",      // TODO
     price: 55,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Plato Hoja", description: "Plato con la impresión de una hoja y un esmalte claro y brillante que se asienta en cada nervadura." },
+    pt: { title: "Prato Folha", description: "Prato com a impressão de uma folha e um esmalte claro e brilhante que assenta em cada nervura." },
   },
   {
     id: "blue-jar",
@@ -148,6 +167,8 @@ window.PIECES = [
     status: "available",
     price: 68,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Vasija Azul", description: "Esmalte cobalto vertido sobre el hombro, que corre libremente por el cuerpo blanco." },
+    pt: { title: "Pote Azul", description: "Esmalte cobalto derramado sobre o ombro, escorrendo pelo corpo branco." },
   },
   {
     id: "plate",
@@ -161,6 +182,8 @@ window.PIECES = [
     status: "available",
     price: 38,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Plato", description: "Un plato pequeño y bajo, salpicado de negro sobre un blanco cálido. Para anillos, llaves o una pizca de sal." },
+    pt: { title: "Prato", description: "Um pratinho raso respingado de preto sobre branco quente. Para anéis, chaves ou uma pitada de sal." },
   },
   {
     id: "mate",
@@ -174,6 +197,8 @@ window.PIECES = [
     status: "available",
     price: 42,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Mate", description: "Un mate con la mitad superior en cobalto sobre una base blanca cremosa." },
+    pt: { title: "Cuia de Mate", description: "Uma cuia de mate com a metade de cima em cobalto sobre uma base branca cremosa." },
   },
   {
     id: "flower-jar",
@@ -187,6 +212,8 @@ window.PIECES = [
     status: "available",
     price: 64,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Vasija con Flores", description: "Una rama en flor pintada a mano en coral sobre un esmalte blanco suave." },
+    pt: { title: "Pote com Flores", description: "Um galho florido pintado à mão em coral sobre um esmalte branco suave." },
   },
   {
     id: "ramen-bowl",
@@ -200,5 +227,7 @@ window.PIECES = [
     status: "available",
     price: 48,              // PLACEHOLDER
     buyLink: "",
+    es: { title: "Cuenco para Ramen", description: "Un cuenco hondo con esmalte oscuro brillante y el pie sin esmaltar." },
+    pt: { title: "Tigela de Ramen", description: "Uma tigela funda com esmalte escuro brilhante e o pé sem esmalte." },
   },
 ];

@@ -22,6 +22,16 @@ Create a Stripe Payment Link (or Shopify Buy Button checkout link) for a piece
 and paste the URL into that piece's `buyLink`. Pieces without a link show an
 "Inquire" button that opens an email instead.
 
+## Languages (English, Spanish, Portuguese)
+
+Each visitor sees the site in Spanish or Portuguese when their browser language,
+or failing that their time zone, points there. Everyone else sees English.
+Visitors can switch with EN · ES · PT in the menu, and their choice is remembered.
+
+- Page text: `assets/i18n.js`. The English sentence is the key, so if you change
+  English text on a page, update the same line there.
+- Piece names and descriptions: the `es:` and `pt:` parts of each piece in `assets/pieces.js`.
+
 ## Files
 
 | File | What it is |
@@ -29,5 +39,6 @@ and paste the URL into that piece's `buyLink`. Pieces without a link show an
 | `index.html`, `work.html`, `shop.html`, `about.html`, `contact.html`, `404.html` | Pages |
 | `assets/site.css` | All styling |
 | `assets/site.js` | Menu, piece grids, photo viewer |
+| `assets/i18n.js` | Spanish and Portuguese text, language detection |
 | `assets/pieces.js` | Your pieces |
 | `assets/img/` | Web-size photos (generated) |
