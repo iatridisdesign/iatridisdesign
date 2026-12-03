@@ -26,7 +26,8 @@ and paste the URL into that piece's `buyLink`. Pieces without a link show an
 
 Each visitor sees the site in Spanish or Portuguese when their browser language,
 or failing that their time zone, points there. Everyone else sees English.
-Visitors can switch with EN · ES · PT in the menu, and their choice is remembered.
+Visitors can switch with "Explore more · Explorar más · Explore mais" on the home page
+or EN · ES · PT in the menu, and their choice is remembered. Prices are always in US dollars.
 
 - Page text: `assets/i18n.js`. The English sentence is the key, so if you change
   English text on a page, update the same line there.

@@ -30,35 +30,10 @@
   const desc = (p) => I18N.field(p, "description");
   const size = (p) => I18N.field(p, "size").replace(/\b(tall|across)\b/g, (w) => t(w));
   const meta = (p) => [t(p.material || ""), p.year].filter(Boolean).join(", ");
-  /* ── Prices: pesos in Argentina (official rate), reais in Brazil, dollars elsewhere ──
-     Rates come from assets/rates.json, refreshed daily by scripts/update-rates.py.
-     Prices in pieces.js stay in US dollars; they are converted and rounded here. */
-  const LOCAL = {
-    AR: { code: "ARS", locale: "es-AR", step: 1000, note: "Prices in Argentine pesos at the official exchange rate, updated {d}." },
-    BR: { code: "BRL", locale: "pt-BR", step: 5, note: "Prices in Brazilian reais at the day's exchange rate, updated {d}." },
-  }[I18N.region || ""];
-  let rates = null;
-  const rate = () => (LOCAL && rates && rates[LOCAL.code]) || 0;
+  /* ── Prices: always US dollars, shown the same way in every language ── */
+  const money = (n) =>
+    n == null ? t("Price on request") : `US$ ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(n)}`;
 
-  const money = (n) => {
-    if (n == null) return t("Price on request");
-    if (rate()) {
-      const v = Math.max(LOCAL.step, Math.round((n * rate()) / LOCAL.step) * LOCAL.step);
-      return new Intl.NumberFormat(LOCAL.locale, { style: "currency", currency: LOCAL.code, maximumFractionDigits: 0 }).format(v);
-    }
-    return new Intl.NumberFormat(I18N.locale, { style: "currency", currency: SITE.currency || "USD", maximumFractionDigits: 0 }).format(n);
-  };
-
-  function priceNote() {
-    document.querySelectorAll("[data-price-note]").forEach((el) => {
-      if (rate()) {
-        const d = new Date(rates.updated + "T12:00:00Z").toLocaleDateString(I18N.locale, { day: "numeric", month: "long", year: "numeric" });
-        el.textContent = t(LOCAL.note, { d });
-      } else {
-        el.textContent = t("Prices in US dollars.");
-      }
-    });
-  }
   const inquireHref = (p) =>
     `mailto:${SITE.email}?subject=${encodeURIComponent(t("Inquiry: {t}", { t: title(p) }))}&body=${encodeURIComponent(t("Hello,\n\nI'm interested in \"{t}\". Is it still available?\n\n", { t: title(p) }))}`;
 
@@ -116,15 +91,14 @@
     });
   }
   renderGrids();
-  priceNote();
 
-  // Only visitors in Argentina or Brazil need the rates file
-  if (LOCAL) {
-    fetch("assets/rates.json", { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (j) { rates = j; renderGrids(); priceNote(); } })
-      .catch(() => {});
-  }
+  /* ── "Explore more · Explorar más · Explore mais" links: pick a language, then go ── */
+  document.querySelectorAll("[data-set-lang]").forEach((a) => {
+    a.addEventListener("click", () => I18N.set && I18N.set(a.dataset.setLang, true));
+  });
+  const markExplore = () => document.querySelectorAll("[data-set-lang]").forEach((a) =>
+    a.dataset.setLang === I18N.lang ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  markExplore();
 
   /* ── Lightbox ── */
   const lb = document.createElement("div");
@@ -218,7 +192,7 @@
   /* ── Re-render when the visitor switches language ── */
   I18N.onChange(() => {
     renderGrids();
-    priceNote();
+    markExplore();
     labelLightbox();
     if (piece && lb.classList.contains("open")) fillText();
   });

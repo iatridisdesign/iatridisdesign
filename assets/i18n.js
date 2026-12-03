@@ -137,11 +137,6 @@
 
     // ── Shop cards, photo viewer, emails (used by site.js; {x} gets filled in)
     "Price on request": ["Precio a consultar", "Preço sob consulta"],
-    "Prices in US dollars.": ["Precios en dólares estadounidenses.", "Preços em dólares americanos."],
-    "Prices in Argentine pesos at the official exchange rate, updated {d}.":
-      ["Precios en pesos argentinos al tipo de cambio oficial, actualizado el {d}.", "Preços em pesos argentinos pela cotação oficial, atualizada em {d}."],
-    "Prices in Brazilian reais at the day's exchange rate, updated {d}.":
-      ["Precios en reales brasileños a la cotización del día, actualizada el {d}.", "Preços em reais pela cotação do dia, atualizada em {d}."],
     "Sold": ["Vendida", "Vendida"],
     "{n} photos": ["{n} fotos", "{n} fotos"],
     "Buy": ["Comprar", "Comprar"],
@@ -186,17 +181,6 @@
     return "en";
   }
 
-  // Where the visitor is, from their time zone: "AR" (Argentina), "BR" (Brazil) or "" (elsewhere).
-  // Used for prices: pesos in Argentina, reais in Brazil, US dollars everywhere else.
-  function detectRegion() {
-    let tz = "";
-    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    if (tz === "America/Buenos_Aires" || tz.startsWith("America/Argentina/")) return "AR";
-    if (PT_TZ.includes(tz) && tz.startsWith("America/")) return "BR";
-    return "";
-  }
-  const region = detectRegion();
-
   let lang = detect();
   const listeners = [];
   const norm = (s) => s.replace(/\s+/g, " ").trim();
@@ -212,7 +196,7 @@
   const origText = new WeakMap();
   const origAttr = new WeakMap();
   const origTitle = document.title;
-  const SKIP = "script, style, [data-pieces], [data-price-note], .lightbox, .lang-switch, [data-no-i18n]";
+  const SKIP = "script, style, [data-pieces], .lightbox, .lang-switch, [data-no-i18n]";
 
   function translatePage() {
     document.documentElement.lang = lang;
@@ -277,7 +261,6 @@
   window.I18N = {
     get lang() { return lang; },
     get locale() { return LOCALE[lang]; },
-    region,
     t,
     set: setLang,
     onChange: (fn) => listeners.push(fn),
