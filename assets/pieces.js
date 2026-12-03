@@ -44,7 +44,7 @@ window.PIECES = [
     description: "A soft lilac body that warms into amber and breaks into rust-red drips at the base.",
     images: ["sunset-vase"],
     featured: true,
-    status: "available",
+    status: "sold",
     price: 120,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Jarrón Atardecer", description: "Un cuerpo lila suave que se entibia en ámbar y se quiebra en chorreados rojo óxido hacia la base." },
@@ -74,7 +74,7 @@ window.PIECES = [
     description: "Dark blue glaze poured over the shoulder, left to run in long drips down a grey body.",
     images: ["drip-vase"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 78,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Jarrón Chorreado Medianoche", description: "Esmalte azul oscuro vertido sobre el hombro, que corre en largos chorreados por un cuerpo gris." },
@@ -89,7 +89,7 @@ window.PIECES = [
     description: "Layered teal glaze over a dark band at the foot.",
     images: ["teal-jar"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 80,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Vasija Verde Azulado", description: "Capas de esmalte verde azulado sobre una franja oscura en el pie." },
@@ -104,7 +104,7 @@ window.PIECES = [
     description: "Deep blue with pale, bubbling flecks that fall like rain. Bare stoneware at the foot.",
     images: ["midnight-cup"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 45,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Vaso Cielo Nocturno", description: "Azul profundo con motas claras y burbujeantes que caen como lluvia. Gres al natural en el pie." },
@@ -119,7 +119,7 @@ window.PIECES = [
     description: "Black splashed freely over a creamy white glaze, with a soft pinch at the rim.",
     images: ["splatter-cup"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 32,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Vaso Salpicado", description: "Negro salpicado libremente sobre un esmalte blanco cremoso, con un suave pellizco en el borde." },
@@ -134,7 +134,7 @@ window.PIECES = [
     description: "Glossy dark brown glaze that stops just short of the bare clay foot, leaving one long drip.",
     images: ["espresso-cup"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 34,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Taza de Espresso", description: "Esmalte marrón oscuro brillante que se detiene justo antes del pie de arcilla al natural y deja un solo chorreado largo." },
@@ -149,7 +149,7 @@ window.PIECES = [
     description: "Leaf-pressed plate with a pale, glossy glaze that settles into every vein.",
     images: ["leaf-plate-still"],
     featured: false,
-    status: "available",      // TODO
+    status: "sold",      // TODO
     price: 55,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Plato Hoja", description: "Plato con la impresión de una hoja y un esmalte claro y brillante que se asienta en cada nervadura." },
@@ -164,7 +164,7 @@ window.PIECES = [
     description: "Cobalt glaze poured over the shoulder and left to run down the white body.",
     images: ["blue-jar-still"],
     featured: true,
-    status: "available",
+    status: "sold",
     price: 68,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Vasija Azul", description: "Esmalte cobalto vertido sobre el hombro, que corre libremente por el cuerpo blanco." },
@@ -179,7 +179,7 @@ window.PIECES = [
     description: "A small, shallow dish splashed with black over warm white. For rings, keys or a pinch of salt.",
     images: ["plate-still"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 38,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Plato", description: "Un plato pequeño y bajo, salpicado de negro sobre un blanco cálido. Para anillos, llaves o una pizca de sal." },
@@ -194,7 +194,7 @@ window.PIECES = [
     description: "A mate cup with a cobalt top half over a creamy white base.",
     images: ["mate-still"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 42,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Mate", description: "Un mate con la mitad superior en cobalto sobre una base blanca cremosa." },
@@ -209,7 +209,7 @@ window.PIECES = [
     description: "A hand-painted blossom branch in coral on a soft white glaze.",
     images: ["flower-jar-still"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 64,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Vasija con Flores", description: "Una rama en flor pintada a mano en coral sobre un esmalte blanco suave." },
@@ -224,7 +224,7 @@ window.PIECES = [
     description: "A deep bowl in a glossy dark glaze, with an unglazed foot.",
     images: ["ramen-still", "ramen-top-still"],
     featured: false,
-    status: "available",
+    status: "sold",
     price: 48,              // PLACEHOLDER
     buyLink: "",
     es: { title: "Cuenco para Ramen", description: "Un cuenco hondo con esmalte oscuro brillante y el pie sin esmaltar." },

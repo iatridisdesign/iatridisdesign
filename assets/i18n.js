@@ -137,7 +137,7 @@
 
     // ── Shop cards, photo viewer, emails (used by site.js; {x} gets filled in)
     "Price on request": ["Precio a consultar", "Preço sob consulta"],
-    "Sold": ["Vendida", "Vendida"],
+    "Sold · In a happy home": ["Vendida · En un hogar feliz", "Vendida · Num lar feliz"],
     "{n} photos": ["{n} fotos", "{n} fotos"],
     "Buy": ["Comprar", "Comprar"],
     "Inquire": ["Consultar", "Consultar"],

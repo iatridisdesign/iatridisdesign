@@ -56,7 +56,7 @@
       grid.innerHTML = list.map((p) => {
         const sold = p.status === "sold";
         const count = p.images.length > 1 ? `<span class="badge badge-count">${esc(t("{n} photos", { n: p.images.length }))}</span>` : "";
-        const badge = sold ? `<span class="badge">${esc(t("Sold"))}</span>` : "";
+        const badge = sold ? `<span class="sold-banner">${esc(t("Sold · In a happy home"))} <span aria-hidden="true">🙂</span></span>` : "";
         const media = `
           <div class="card-media">
             <img src="${IMG(p.images[0], true)}" alt="${esc(title(p))}, ${esc(meta(p).toLowerCase())}" loading="lazy" width="800" height="1000">
@@ -75,7 +75,7 @@
                 ${media}
                 <div class="card-body">
                   <div><div class="card-title">${esc(title(p))}</div><div class="card-meta">${esc(meta(p))}${p.size ? ` · ${esc(size(p))}` : ""}</div></div>
-                  <div class="card-price">${sold ? esc(t("Sold")) : esc(money(p.price))}</div>
+                  <div class="card-price">${esc(money(p.price))}</div>
                 </div>
               </button>
               ${action ? `<div class="card-actions">${action}</div>` : ""}
@@ -132,7 +132,7 @@
 
   function fillText() {
     $(".lb-title").textContent = title(piece);
-    $(".lb-meta").textContent = [meta(piece), piece.size ? size(piece) : ""].filter(Boolean).join(" · ");
+    $(".lb-meta").textContent = [meta(piece), piece.size ? size(piece) : "", piece.status === "sold" ? `${t("Sold · In a happy home")} 🙂` : ""].filter(Boolean).join(" · ");
     $(".lb-desc").textContent = desc(piece);
     img.alt = t("{t}, photo {i} of {n}", { t: title(piece), i: idx + 1, n: piece.images.length });
   }
