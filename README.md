@@ -43,3 +43,11 @@ or EN · ES · PT in the menu, and their choice is remembered. Prices are always
 | `assets/i18n.js` | Spanish and Portuguese text, language detection |
 | `assets/pieces.js` | Your pieces |
 | `assets/img/` | Web-size photos (generated) |
+
+## After changing styles or scripts
+
+The pages load `site.css`, `i18n.js`, `pieces.js` and `site.js` with a version tag
+(e.g. `site.css?v=20261203`). When you change any of those files, bump the number
+in all six HTML files so visitors' browsers fetch the new version instead of a cached one:
+
+    sed -i '' 's/?v=20261203/?v=20261210/g' *.html
