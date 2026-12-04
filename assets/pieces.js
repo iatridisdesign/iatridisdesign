@@ -30,7 +30,7 @@
 
 window.SITE = {
   currency: "USD",            // change if you price in another currency
-  email: "contact@iatridisdesign.com",
+  email: "caiatrid@gmail.com",
   instagram: "iatridisdesign",
 };
 

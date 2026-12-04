@@ -130,6 +130,23 @@
     "Join the list →": ["Unirme a la lista →", "Entrar na lista →"],
     "Commission inquiry": ["Consulta por encargo", "Pedido de encomenda"],
 
+    // ── Home: commission teaser under the hero buttons
+    "Request a commission": ["Pedir un encargo", "Pedir uma encomenda"],
+    "Have a piece in mind? Sketch it with our AI concept tool and we'll make it together.":
+      ["¿Tienes una pieza en mente? Bocétala con nuestra herramienta de IA y la hacemos juntos.",
+       "Tem uma peça em mente? Faça um esboço com nossa ferramenta de IA e a gente faz junto."],
+    "Imagine it.": ["Imagínala.", "Imagine."],
+    "Describe your idea and get an AI concept sketch in seconds. Photos of pieces you love help too.":
+      ["Describe tu idea y recibe un boceto con IA en segundos. Las fotos de piezas que te gustan también ayudan.",
+       "Descreva sua ideia e receba um esboço com IA em segundos. Fotos de peças que você ama também ajudam."],
+    "Shape it together.": ["Le damos forma juntos.", "Damos forma juntos."],
+    "Send us the sketch and we'll talk through size, clay, glaze and timing.":
+      ["Envíanos el boceto y conversamos sobre tamaño, arcilla, esmalte y plazos.",
+       "Envie o esboço e conversamos sobre tamanho, argila, esmalte e prazos."],
+    "Made by hand.": ["Hecha a mano.", "Feita à mão."],
+    "Your piece is thrown, glazed and fired in the studio, with progress photos along the way.":
+      ["Tu pieza se tornea, esmalta y hornea en el taller, con fotos del proceso en cada etapa.",
+       "Sua peça é torneada, esmaltada e queimada no ateliê, com fotos do processo em cada etapa."],
     // ── Contact: commission concept sketch
     "Dream up a commission.": ["Imagina tu encargo.", "Imagine sua encomenda."],
     "Describe the piece you have in mind and get a quick sketch to start the conversation.":
