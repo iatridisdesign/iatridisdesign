@@ -3,3 +3,4 @@ exclude:
   - assets/originals
   - scripts
   - README.md
+  - worker

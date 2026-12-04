@@ -190,8 +190,10 @@
   });
 
   /* ── Commission concept sketch (Contact page) ──
-     Sends the visitor's description, wrapped in a fixed pottery prompt, to the free
-     Pollinations.ai image service and shows the picture. Nothing is stored. */
+     Sends the visitor's description to our Cloudflare Worker (see worker/), which checks it is a
+     ceramic piece, writes a photo prompt, draws it with Cloudflare Workers AI and keeps the picture
+     for 180 days so the link in the commission email keeps working. */
+  const CONCEPT_API = "https://iatridis-concepts.iatridisdesign.workers.dev/concept";
   const concept = (() => {
     const form = document.querySelector("[data-concept]");
     if (!form) return null;
@@ -206,19 +208,23 @@
     const field = form.querySelector("textarea");
     let state = "idle", desc = "", url = "";
 
-    // Keep it short and plain, and always about a ceramic piece
     const clean = (s) => s.replace(/https?:\/\/\S+/g, "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
-    const promptFor = (d) =>
-      `A single handmade ceramic piece: ${d}. Wheel-thrown artisan pottery, rich hand-applied glaze with natural drips and variation, ` +
-      `studio product photo, soft natural window light, plain warm neutral background, centered, no text, no people`;
+    const MESSAGES = {
+      idle: "Your concept will appear here.",
+      loading: "Shaping your concept… this takes about 10 seconds.",
+      error: "That didn't work. Please try again in a moment.",
+      not_ceramic: "Let's keep it to clay: describe a bowl, vase, mug, plate or other ceramic piece.",
+      busy: "That's a lot of concepts at once. Please wait a minute and try again.",
+    };
 
     function paint() {
       frame.classList.toggle("loading", state === "loading");
       status.hidden = state === "done";
+      status.classList.toggle("is-note", state === "not_ceramic" || state === "busy");
       img.hidden = state !== "done";
       actions.hidden = state !== "done";
       button.disabled = state === "loading";
-      status.textContent = t({ idle: "Your concept will appear here.", loading: "Shaping your concept… this takes about 10 seconds.", error: "That didn't work. Please try again in a moment." }[state] || "");
+      status.textContent = MESSAGES[state] ? t(MESSAGES[state]) : "";
       again.textContent = t("Try another");
       send.textContent = t("Send this concept");
       img.alt = desc ? t("AI concept sketch: {d}", { d: desc }) : "";
@@ -228,16 +234,26 @@
       }
     }
 
-    function generate() {
-      if (!desc) return;
-      const seed = Math.floor(Math.random() * 1e9);
-      url = `https://image.pollinations.ai/prompt/${encodeURIComponent(promptFor(desc))}?width=768&height=768&seed=${seed}&safe=true&nologo=true`;
+    async function generate() {
+      if (!desc || state === "loading") return;
       state = "loading"; paint();
-      const probe = new Image();
-      const timer = setTimeout(() => { probe.src = ""; state = "error"; paint(); }, 60000);
-      probe.onload = () => { clearTimeout(timer); img.src = url; state = "done"; paint(); };
-      probe.onerror = () => { clearTimeout(timer); state = "error"; paint(); };
-      probe.src = url;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 60000);
+      try {
+        const res = await fetch(CONCEPT_API, {
+          method: "POST", signal: ctrl.signal,
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ description: desc }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.url) throw new Error(data.error || "failed");
+        await new Promise((ok, bad) => { const p = new Image(); p.onload = ok; p.onerror = bad; p.src = data.url; });
+        url = data.url; img.src = url; state = "done";
+      } catch (e) {
+        state = MESSAGES[e && e.message] ? e.message : "error";
+      } finally {
+        clearTimeout(timer); paint();
+      }
     }
 
     form.addEventListener("submit", (e) => {

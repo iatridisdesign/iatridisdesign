@@ -51,3 +51,14 @@ The pages load `site.css`, `i18n.js`, `pieces.js` and `site.js` with a version t
 in all six HTML files so visitors' browsers fetch the new version instead of a cached one:
 
     sed -i '' 's/?v=20261203/?v=20261210/g' *.html
+
+## Commission concept sketches (Contact page)
+
+The "Imagine your commission" box calls a small Cloudflare Worker in `worker/`
+(https://iatridis-concepts.iatridisdesign.workers.dev), on the free Cloudflare plan.
+It turns away anything that isn't a ceramic piece, writes a photo prompt with Llama 3.3,
+draws it with FLUX.1 schnell and keeps each picture for 180 days so the email link works.
+Visitors can make 6 sketches a minute; the free tier covers roughly 100 sketches a day.
+
+To change the rules or the photo style, edit `worker/src/index.js`, then run
+`cd worker && npx wrangler deploy` (sign in once with `npx wrangler login`).

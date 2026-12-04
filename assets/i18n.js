@@ -138,9 +138,15 @@
     "A large serving bowl in a plum speckle glaze, with a wavy rim":
       ["Una fuente grande con esmalte ciruela moteado y borde ondulado", "Uma travessa grande com esmalte ameixa pintado e borda ondulada"],
     "Create concept": ["Crear boceto", "Criar esboço"],
-    "Your description is sent to Pollinations.ai, a free image service, to make the picture. Concepts are rough AI sketches, not previews of the finished piece.":
-      ["Tu descripción se envía a Pollinations.ai, un servicio gratuito de imágenes, para crear el dibujo. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.",
-       "Sua descrição é enviada ao Pollinations.ai, um serviço gratuito de imagens, para criar a imagem. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
+    "Your description is sent to Cloudflare's AI service to make the picture, and the picture is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.":
+      ["Tu descripción se envía al servicio de IA de Cloudflare para crear la imagen, que se guarda seis meses para que puedas compartirla con nosotros. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.",
+       "Sua descrição é enviada ao serviço de IA da Cloudflare para criar a imagem, que fica guardada por seis meses para você compartilhá-la conosco. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
+    "Let's keep it to clay: describe a bowl, vase, mug, plate or other ceramic piece.":
+      ["Hablemos de cerámica: describe un bol, un jarrón, una taza, un plato u otra pieza de barro.",
+       "Vamos falar de cerâmica: descreva uma tigela, um vaso, uma caneca, um prato ou outra peça de barro."],
+    "That's a lot of concepts at once. Please wait a minute and try again.":
+      ["Son muchos bocetos seguidos. Espera un minuto y vuelve a intentarlo.",
+       "São muitos esboços seguidos. Espere um minuto e tente de novo."],
     "Your concept will appear here.": ["Tu boceto aparecerá aquí.", "Seu esboço vai aparecer aqui."],
     "Shaping your concept… this takes about 10 seconds.": ["Dando forma a tu boceto… tarda unos 10 segundos.", "Dando forma ao seu esboço… leva uns 10 segundos."],
     "That didn't work. Please try again in a moment.": ["No funcionó. Vuelve a intentarlo en un momento.", "Não funcionou. Tente de novo em instantes."],
