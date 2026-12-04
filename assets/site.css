@@ -289,7 +289,7 @@ section { padding: 96px 0; }
 
 /* ── Contact: AI concept sketch ─────────────────────── */
 .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-.concept-form { margin-top: 28px; }
+.concept-form { margin-top: 0; }
 .concept-label { display: block; font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
 .concept-form textarea {
   width: 100%; resize: vertical; min-height: 96px;
@@ -299,19 +299,40 @@ section { padding: 96px 0; }
 }
 .concept-form textarea:focus { outline: none; border-color: var(--ink); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.concept-photo { margin-top: 14px; }
-.concept-photo-add {
-  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
-  padding: 8px 14px; border: 1px dashed var(--ink-soft); border-radius: var(--radius); font-size: 0.9rem;
+/* Three ways to request a commission */
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 36px 0 40px; }
+.way-tab {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: start;
+  text-align: left; padding: 16px 18px; background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; font: inherit;
+  transition: border-color .2s ease, background .2s ease;
 }
-.concept-photo-add:hover, #concept-photo:focus-visible + .concept-photo-add { border-color: var(--ink); border-style: solid; }
-.concept-photo-add span[aria-hidden] { color: var(--clay); }
-.concept-photo-hint { font-size: 0.8rem; color: var(--ink-soft); margin: 8px 0 0; }
-.concept-photo-chosen { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 0.9rem; }
-.concept-photo-chosen img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
-.concept-photo-remove { background: none; border: 0; padding: 0; color: var(--clay); text-decoration: underline; cursor: pointer; font: inherit; }
-.concept-photo-error { font-size: 0.85rem; color: var(--clay); margin: 8px 0 0; }
-.concept-photo.has-photo .concept-photo-add, .concept-photo.has-photo .concept-photo-hint { display: none; }
+.way-tab:hover { border-color: var(--ink-soft); }
+.way-tab[aria-selected="true"] { border-color: var(--ink); background: rgba(164, 97, 61, 0.06); }
+.way-tab:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+.way-num {
+  grid-row: span 2; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--clay);
+  color: var(--clay); font-size: 0.8rem; display: grid; place-items: center; margin-top: 2px;
+}
+.way-tab[aria-selected="true"] .way-num { background: var(--clay); color: var(--bg); }
+.way-name { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
+.way-sub { font-size: 0.85rem; color: var(--ink-soft); }
+@media (max-width: 860px) { .ways { grid-template-columns: 1fr; gap: 8px; margin: 28px 0 32px; } }
+
+.upload-drop { max-height: 420px;
+  display: grid; place-items: center; aspect-ratio: 4 / 3; cursor: pointer; overflow: hidden;
+  border: 1px dashed var(--ink-soft); border-radius: var(--radius); background: rgba(0, 0, 0, 0.02);
+}
+.upload-drop:hover, #upload-file:focus-visible + .upload-drop { border-color: var(--ink); border-style: solid; }
+.upload-drop img { width: 100%; height: 100%; object-fit: contain; background: var(--line); }
+.upload-empty { color: var(--ink-soft); }
+.upload-plus { color: var(--clay); }
+.upload-drop.has-photo .upload-empty { display: none; }
+.upload-error { font-size: 0.85rem; color: var(--clay); margin: 8px 0 0; }
+[data-upload] .concept-label[for="upload-text"] { margin-top: 20px; }
+.describe-form { max-width: 40em; margin-top: 0; }
+.describe-hint { font-size: 0.85rem; color: var(--ink-soft); margin: 10px 0 0; }
+.form-status { font-size: 0.9rem; margin: 14px 0 0; color: var(--ink); }
 .concept-form .btn-row { margin-top: 16px; }
 .concept-form .btn[disabled] { opacity: 0.5; cursor: wait; }
 .concept-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 16px; max-width: 36em; }

@@ -132,13 +132,13 @@
 
     // ── Home: commission teaser under the hero buttons
     "Request a commission": ["Pedir un encargo", "Pedir uma encomenda"],
-    "Have a piece in mind? Sketch it with our AI concept tool and we'll make it together.":
-      ["¿Tienes una pieza en mente? Bocétala con nuestra herramienta de IA y la hacemos juntos.",
-       "Tem uma peça em mente? Faça um esboço com nossa ferramenta de IA e a gente faz junto."],
+    "Have a piece in mind? There are three easy ways to start, and we'll make it together.":
+      ["¿Tienes una pieza en mente? Hay tres formas fáciles de empezar, y la hacemos juntos.",
+       "Tem uma peça em mente? Há três jeitos fáceis de começar, e a gente faz junto."],
     "Imagine it.": ["Imagínala.", "Imagine."],
-    "Describe your idea and get an AI concept sketch in seconds. Photos of pieces you love help too.":
-      ["Describe tu idea y recibe un boceto con IA en segundos. Las fotos de piezas que te gustan también ayudan.",
-       "Descreva sua ideia e receba um esboço com IA em segundos. Fotos de peças que você ama também ajudam."],
+    "Sketch it with our AI tool, upload your own drawing or photo, or simply describe what you're looking for.":
+      ["Bocétala con nuestra herramienta de IA, sube tu propio dibujo o foto, o simplemente describe lo que buscas.",
+       "Faça um esboço com nossa ferramenta de IA, envie seu próprio desenho ou foto, ou simplesmente descreva o que procura."],
     "Shape it together.": ["Le damos forma juntos.", "Damos forma juntos."],
     "Send us the sketch and we'll talk through size, clay, glaze and timing.":
       ["Envíanos el boceto y conversamos sobre tamaño, arcilla, esmalte y plazos.",
@@ -155,21 +155,55 @@
     "A large serving bowl in a plum speckle glaze, with a wavy rim":
       ["Una fuente grande con esmalte ciruela moteado y borde ondulado", "Uma travessa grande com esmalte ameixa pintado e borda ondulada"],
     "Create concept": ["Crear boceto", "Criar esboço"],
-    "Your description and photo are sent to Cloudflare's AI service to make the picture. Your photo isn't kept; the sketch is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.":
-      ["Tu descripción y tu foto se envían al servicio de IA de Cloudflare para crear la imagen. Tu foto no se guarda; el boceto se guarda seis meses para que puedas compartirlo con nosotros. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.",
-       "Sua descrição e sua foto são enviadas ao serviço de IA da Cloudflare para criar a imagem. Sua foto não fica guardada; o esboço fica guardado por seis meses para você compartilhá-lo conosco. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
-    "Add a photo": ["Agregar una foto", "Adicionar uma foto"],
+    "Your description is sent to Cloudflare's AI service to make the picture, and the picture is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.":
+      ["Tu descripción se envía al servicio de IA de Cloudflare para crear la imagen, que se guarda seis meses para que puedas compartirla con nosotros. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.",
+       "Sua descrição é enviada ao serviço de IA da Cloudflare para criar a imagem, que fica guardada por seis meses para você compartilhá-la conosco. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
+    // ── Contact: three ways to request a commission
+    "Request a commission.": ["Pide un encargo.", "Peça uma encomenda."],
+    "Three ways to start. Pick whichever feels easiest and we'll take it from there by email.":
+      ["Tres formas de empezar. Elige la que te resulte más fácil y seguimos por correo.",
+       "Três jeitos de começar. Escolha o mais fácil para você e seguimos por e-mail."],
+    "Ways to request a commission": ["Formas de pedir un encargo", "Formas de pedir uma encomenda"],
+    "Sketch it with AI": ["Bocétalo con IA", "Esboce com IA"],
+    "Describe it and get a concept picture": ["Descríbelo y recibe una imagen de concepto", "Descreva e receba uma imagem de conceito"],
+    "Upload your own sketch": ["Sube tu propio boceto", "Envie seu próprio esboço"],
+    "A drawing or photo of what you're imagining": ["Un dibujo o una foto de lo que imaginas", "Um desenho ou uma foto do que você imagina"],
+    "Just describe it": ["Solo descríbelo", "Só descreva"],
+    "Tell us in your own words": ["Cuéntanos con tus palabras", "Conte com suas palavras"],
+    "Your sketch or photo": ["Tu boceto o foto", "Seu esboço ou foto"],
+    "Your sketch": ["Tu boceto", "Seu esboço"],
+    "Choose a sketch or photo": ["Elige un boceto o una foto", "Escolha um esboço ou uma foto"],
+    "That picture couldn't be opened. Please try a JPG or PNG.": ["No pudimos abrir esa imagen. Prueba con un JPG o PNG.", "Não conseguimos abrir essa imagem. Tente um JPG ou PNG."],
+    "Tell us about it": ["Cuéntanos sobre él", "Conte sobre ele"],
     "(optional)": ["(opcional)", "(opcional)"],
-    "A piece, colour or texture you love. The AI uses it as inspiration.":
-      ["Una pieza, un color o una textura que te guste. La IA la usa como inspiración.",
-       "Uma peça, uma cor ou uma textura que você ama. A IA usa como inspiração."],
-    "Photo added": ["Foto agregada", "Foto adicionada"],
-    "Remove": ["Quitar", "Remover"],
-    "Your reference photo": ["Tu foto de referencia", "Sua foto de referência"],
-    "That photo couldn't be opened. Please try a JPG or PNG.": ["No pudimos abrir esa foto. Prueba con un JPG o PNG.", "Não conseguimos abrir essa foto. Tente um JPG ou PNG."],
-    "That photo couldn't be used. Please try a JPG or PNG.": ["No pudimos usar esa foto. Prueba con un JPG o PNG.", "Não conseguimos usar essa foto. Tente um JPG ou PNG."],
-    "(based on my photo)": ["(basado en mi foto)", "(com base na minha foto)"],
-    "I'll attach my reference photo to this email.\n\n": ["Adjunto mi foto de referencia a este correo.\n\n", "Vou anexar minha foto de referência a este e-mail.\n\n"],
+    "This is what I was thinking: a tall jug, about 25 cm, in a dark blue glaze":
+      ["Esto es lo que tenía en mente: una jarra alta, de unos 25 cm, con esmalte azul oscuro",
+       "Era isso que eu estava pensando: uma jarra alta, de uns 25 cm, com esmalte azul-escuro"],
+    "Send my sketch": ["Enviar mi boceto", "Enviar meu esboço"],
+    "Your picture is uploaded so we can see it, and kept for six months. Sending opens your email app with everything filled in.":
+      ["Tu imagen se sube para que podamos verla y se guarda seis meses. Al enviar se abre tu correo con todo completo.",
+       "Sua imagem é enviada para que possamos vê-la e fica guardada por seis meses. Ao enviar, seu e-mail abre com tudo preenchido."],
+    "What are you looking for?": ["¿Qué estás buscando?", "O que você está procurando?"],
+    "A set of six dinner plates in a speckled white glaze, for everyday use":
+      ["Un juego de seis platos llanos con esmalte blanco moteado, para el día a día",
+       "Um jogo de seis pratos rasos com esmalte branco pontilhado, para o dia a dia"],
+    "Please describe what you're looking for: the piece or set, rough size, colours or glaze, how you'll use it, and when you'd like it.":
+      ["Por favor, describe lo que buscas: la pieza o el juego, el tamaño aproximado, colores o esmalte, cómo la usarás y para cuándo la quieres.",
+       "Por favor, descreva o que procura: a peça ou o jogo, o tamanho aproximado, cores ou esmalte, como vai usar e para quando quer."],
+    "Send request": ["Enviar pedido", "Enviar pedido"],
+    "Sending opens your email app with your request filled in.": ["Al enviar se abre tu correo con el pedido completo.", "Ao enviar, seu e-mail abre com o pedido preenchido."],
+    "Your email app should open now with everything filled in. If it doesn't, write to us at {e}.":
+      ["Tu correo debería abrirse ahora con todo completo. Si no se abre, escríbenos a {e}.",
+       "Seu e-mail deve abrir agora com tudo preenchido. Se não abrir, escreva para {e}."],
+    "Please choose a sketch or photo first.": ["Primero elige un boceto o una foto.", "Primeiro escolha um esboço ou uma foto."],
+    "Uploading your sketch…": ["Subiendo tu boceto…", "Enviando seu esboço…"],
+    "That's a lot of uploads at once. Please wait a minute and try again.": ["Son muchas subidas seguidas. Espera un minuto y vuelve a intentarlo.", "São muitos envios seguidos. Espere um minuto e tente de novo."],
+    "The upload didn't work. Please try again, or email us at {e} and attach your sketch.":
+      ["La subida no funcionó. Inténtalo de nuevo o escríbenos a {e} con tu boceto adjunto.",
+       "O envio não funcionou. Tente de novo ou escreva para {e} com seu esboço anexado."],
+    "Commission request": ["Pedido de encargo", "Pedido de encomenda"],
+    "Hello,\n\nHere's a sketch of what I'm thinking:\n{u}\n\n": ["Hola:\n\nAquí va un boceto de lo que tengo en mente:\n{u}\n\n", "Olá,\n\nAqui vai um esboço do que estou pensando:\n{u}\n\n"],
+    "Hello,\n\nThis is what I'm looking for:\n\n{d}\n\n": ["Hola:\n\nEsto es lo que estoy buscando:\n\n{d}\n\n", "Olá,\n\nIsto é o que estou procurando:\n\n{d}\n\n"],
     "Let's keep it to clay: describe a bowl, vase, mug, plate or other ceramic piece.":
       ["Hablemos de cerámica: describe un bol, un jarrón, una taza, un plato u otra pieza de barro.",
        "Vamos falar de cerâmica: descreva uma tigela, um vaso, uma caneca, um prato ou outra peça de barro."],
@@ -177,7 +211,7 @@
       ["Son muchos bocetos seguidos. Espera un minuto y vuelve a intentarlo.",
        "São muitos esboços seguidos. Espere um minuto e tente de novo."],
     "Your concept will appear here.": ["Tu boceto aparecerá aquí.", "Seu esboço vai aparecer aqui."],
-    "Shaping your concept… this takes 10 to 20 seconds.": ["Dando forma a tu boceto… tarda entre 10 y 20 segundos.", "Dando forma ao seu esboço… leva de 10 a 20 segundos."],
+    "Shaping your concept… this takes about 10 seconds.": ["Dando forma a tu boceto… tarda unos 10 segundos.", "Dando forma ao seu esboço… leva uns 10 segundos."],
     "That didn't work. Please try again in a moment.": ["No funcionó. Vuelve a intentarlo en un momento.", "Não funcionou. Tente de novo em instantes."],
     "Try another": ["Probar otro", "Tentar outro"],
     "Send this concept": ["Enviar este boceto", "Enviar este esboço"],

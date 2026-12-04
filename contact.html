@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=20261204c">
+  <link rel="stylesheet" href="assets/site.css?v=20261204d">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -54,40 +54,74 @@
       </div>
     </section>
 
-    <!-- AI concept sketch for commissions (Cloudflare Worker in worker/; see assets/site.js) -->
+    <!-- Commission requests: three ways to start (AI sketch, own sketch upload, plain description).
+         Uses the Cloudflare Worker in worker/; see assets/site.js. -->
     <section class="band concept" id="concept">
-      <div class="wrap concept-grid">
-        <div>
-          <div class="eyebrow">Commissions</div>
-          <h2>Dream up a commission.</h2>
-          <p class="lede">Describe the piece you have in mind and get a quick sketch to start the conversation.</p>
+      <div class="wrap">
+        <div class="eyebrow">Commissions</div>
+        <h2>Request a commission.</h2>
+        <p class="lede">Three ways to start. Pick whichever feels easiest and we'll take it from there by email.</p>
+
+        <div class="ways" role="tablist" aria-label="Ways to request a commission">
+          <button class="way-tab" type="button" role="tab" id="tab-ai" aria-controls="way-ai" aria-selected="true">
+            <span class="way-num" aria-hidden="true">1</span><span class="way-name">Sketch it with AI</span><span class="way-sub">Describe it and get a concept picture</span>
+          </button>
+          <button class="way-tab" type="button" role="tab" id="tab-upload" aria-controls="way-upload" aria-selected="false" tabindex="-1">
+            <span class="way-num" aria-hidden="true">2</span><span class="way-name">Upload your own sketch</span><span class="way-sub">A drawing or photo of what you're imagining</span>
+          </button>
+          <button class="way-tab" type="button" role="tab" id="tab-describe" aria-controls="way-describe" aria-selected="false" tabindex="-1">
+            <span class="way-num" aria-hidden="true">3</span><span class="way-name">Just describe it</span><span class="way-sub">Tell us in your own words</span>
+          </button>
+        </div>
+
+        <!-- 1. AI concept sketch -->
+        <div class="way-panel concept-grid" id="way-ai" role="tabpanel" aria-labelledby="tab-ai">
           <form class="concept-form" data-concept>
             <label class="concept-label" for="concept-text">What would you like made?</label>
-            <textarea id="concept-text" name="concept" rows="3" maxlength="200" placeholder="A large serving bowl in a plum speckle glaze, with a wavy rim"></textarea>
-            <div class="concept-photo">
-              <input class="visually-hidden" id="concept-photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/*">
-              <label class="concept-photo-add" for="concept-photo"><span aria-hidden="true">＋</span> Add a photo <span class="muted">(optional)</span></label>
-              <p class="concept-photo-hint">A piece, colour or texture you love. The AI uses it as inspiration.</p>
-              <div class="concept-photo-chosen" hidden>
-                <img alt="Your reference photo">
-                <span>Photo added</span>
-                <button type="button" class="concept-photo-remove">Remove</button>
-              </div>
-              <p class="concept-photo-error" hidden>That photo couldn't be opened. Please try a JPG or PNG.</p>
-            </div>
+            <textarea id="concept-text" name="concept" rows="3" maxlength="200" required placeholder="A large serving bowl in a plum speckle glaze, with a wavy rim"></textarea>
             <div class="btn-row"><button class="btn" type="submit">Create concept</button></div>
-            <p class="concept-note">Your description and photo are sent to Cloudflare's AI service to make the picture. Your photo isn't kept; the sketch is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.</p>
+            <p class="concept-note">Your description is sent to Cloudflare's AI service to make the picture, and the picture is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.</p>
+          </form>
+          <div class="concept-result" aria-live="polite" data-no-i18n>
+            <div class="concept-frame">
+              <img alt="" hidden>
+              <p class="concept-status"></p>
+            </div>
+            <div class="btn-row concept-actions" hidden>
+              <button class="btn btn-ghost" type="button" data-concept-again></button>
+              <a class="btn" href="#" data-concept-send></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Visitor's own sketch or photo -->
+        <div class="way-panel" id="way-upload" role="tabpanel" aria-labelledby="tab-upload" hidden>
+          <form class="concept-form describe-form" data-upload>
+            <span class="concept-label">Your sketch or photo</span>
+            <input class="visually-hidden" id="upload-file" type="file" accept="image/*">
+            <label class="upload-drop" for="upload-file">
+              <img alt="Your sketch" hidden>
+              <span class="upload-empty"><span class="upload-plus" aria-hidden="true">＋</span> Choose a sketch or photo</span>
+            </label>
+            <p class="upload-error" hidden>That picture couldn't be opened. Please try a JPG or PNG.</p>
+            <label class="concept-label" for="upload-text">Tell us about it <span class="muted">(optional)</span></label>
+            <textarea id="upload-text" rows="3" maxlength="600" placeholder="This is what I was thinking: a tall jug, about 25 cm, in a dark blue glaze"></textarea>
+            <div class="btn-row"><button class="btn" type="submit">Send my sketch</button></div>
+            <p class="form-status" aria-live="polite" hidden></p>
+            <p class="concept-note">Your picture is uploaded so we can see it, and kept for six months. Sending opens your email app with everything filled in.</p>
           </form>
         </div>
-        <div class="concept-result" aria-live="polite" data-no-i18n>
-          <div class="concept-frame">
-            <img alt="" hidden>
-            <p class="concept-status"></p>
-          </div>
-          <div class="btn-row concept-actions" hidden>
-            <button class="btn btn-ghost" type="button" data-concept-again></button>
-            <a class="btn" href="#" data-concept-send></a>
-          </div>
+
+        <!-- 3. Plain description -->
+        <div class="way-panel" id="way-describe" role="tabpanel" aria-labelledby="tab-describe" hidden>
+          <form class="concept-form describe-form" data-describe>
+            <label class="concept-label" for="describe-text">What are you looking for?</label>
+            <textarea id="describe-text" rows="6" maxlength="1500" required placeholder="A set of six dinner plates in a speckled white glaze, for everyday use"></textarea>
+            <p class="describe-hint">Please describe what you're looking for: the piece or set, rough size, colours or glaze, how you'll use it, and when you'd like it.</p>
+            <div class="btn-row"><button class="btn" type="submit">Send request</button></div>
+            <p class="form-status" aria-live="polite" hidden></p>
+            <p class="concept-note">Sending opens your email app with your request filled in.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -111,9 +145,9 @@
     </div>
   </footer>
 
-  <script src="assets/pieces.js?v=20261204c"></script>
-  <script src="assets/i18n.js?v=20261204c"></script>
-  <script src="assets/site.js?v=20261204c"></script>
+  <script src="assets/pieces.js?v=20261204d"></script>
+  <script src="assets/i18n.js?v=20261204d"></script>
+  <script src="assets/site.js?v=20261204d"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33891862ca124e60ae1aad059bca2342"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

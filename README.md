@@ -52,15 +52,19 @@ in all six HTML files so visitors' browsers fetch the new version instead of a c
 
     sed -i '' 's/?v=20261203/?v=20261210/g' *.html
 
-## Commission concept sketches (Contact page)
+## Commission requests (Contact page)
 
-The "Imagine your commission" box calls a small Cloudflare Worker in `worker/`
-(https://iatridis-concepts.iatridisdesign.workers.dev), on the free Cloudflare plan.
-It turns away anything that isn't a ceramic piece, writes a photo prompt with Llama 3.3,
-draws it with FLUX.1 schnell and keeps each picture for 180 days so the email link works.
-Visitors can also add a reference photo: Llama 4 Scout looks at it and blends it into the prompt.
-The photo itself is never stored.
-Visitors can make 6 sketches a minute; the free tier covers roughly 100 sketches a day.
+The Contact page offers three ways to request a commission, each ending in a pre-filled
+email to the address in `SITE.email` (`assets/pieces.js`):
 
+1. **Sketch it with AI.** A small Cloudflare Worker in `worker/`
+   (https://iatridis-concepts.iatridisdesign.workers.dev, free Cloudflare plan) turns away anything
+   that isn't a ceramic piece, writes a photo prompt with Llama 3.3 and draws it with FLUX.1 schnell.
+   The free tier covers roughly 100 sketches a day.
+2. **Upload your own sketch.** The picture is shrunk in the browser and stored by the same Worker,
+   so the email can link to it. No AI is involved.
+3. **Just describe it.** Plain text.
+
+Pictures from 1 and 2 are kept for 180 days. Each visitor can make 6 requests a minute.
 To change the rules or the photo style, edit `worker/src/index.js`, then run
 `cd worker && npx wrangler deploy` (sign in once with `npx wrangler login`).
