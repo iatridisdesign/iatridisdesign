@@ -206,15 +206,45 @@
     const send = box.querySelector("[data-concept-send]");
     const button = form.querySelector("button[type=submit]");
     const field = form.querySelector("textarea");
-    let state = "idle", desc = "", url = "";
+    let state = "idle", desc = "", url = "", photo = "", usedPhoto = false;
+
+    // Optional reference photo: shrunk to 1024px JPEG in the browser before sending
+    const pick = form.querySelector("#concept-photo");
+    const photoBox = form.querySelector(".concept-photo");
+    const chosen = photoBox.querySelector(".concept-photo-chosen");
+    const photoErr = photoBox.querySelector(".concept-photo-error");
+    function setPhoto(data) {
+      photo = data;
+      chosen.hidden = !data;
+      photoBox.classList.toggle("has-photo", !!data);
+      if (data) chosen.querySelector("img").src = data;
+      else pick.value = "";
+    }
+    pick.addEventListener("change", async () => {
+      const file = pick.files && pick.files[0];
+      photoErr.hidden = true;
+      if (!file) return;
+      try {
+        const bmp = await createImageBitmap(file);
+        const k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        setPhoto(c.toDataURL("image/jpeg", 0.85));
+      } catch {
+        setPhoto(""); photoErr.hidden = false;
+      }
+    });
+    chosen.querySelector(".concept-photo-remove").addEventListener("click", () => { setPhoto(""); pick.focus(); });
 
     const clean = (s) => s.replace(/https?:\/\/\S+/g, "").replace(/[\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
     const MESSAGES = {
       idle: "Your concept will appear here.",
-      loading: "Shaping your concept… this takes about 10 seconds.",
+      loading: "Shaping your concept… this takes 10 to 20 seconds.",
       error: "That didn't work. Please try again in a moment.",
       not_ceramic: "Let's keep it to clay: describe a bowl, vase, mug, plate or other ceramic piece.",
       busy: "That's a lot of concepts at once. Please wait a minute and try again.",
+      bad_photo: "That photo couldn't be used. Please try a JPG or PNG.",
     };
 
     function paint() {
@@ -227,15 +257,16 @@
       status.textContent = MESSAGES[state] ? t(MESSAGES[state]) : "";
       again.textContent = t("Try another");
       send.textContent = t("Send this concept");
-      img.alt = desc ? t("AI concept sketch: {d}", { d: desc }) : "";
+      img.alt = t("AI concept sketch: {d}", { d: desc || t("(based on my photo)") });
       if (state === "done") {
         send.href = `mailto:${SITE.email}?subject=${encodeURIComponent(t("Commission concept"))}&body=${encodeURIComponent(
-          t("Hello,\n\nI'd love a commission like this:\n\n{d}\n\nConcept sketch: {u}\n\n", { d: desc, u: url }))}`;
+          t("Hello,\n\nI'd love a commission like this:\n\n{d}\n\nConcept sketch: {u}\n\n", { d: desc || t("(based on my photo)"), u: url }) +
+          (usedPhoto ? t("I'll attach my reference photo to this email.\n\n") : ""))}`;
       }
     }
 
     async function generate() {
-      if (!desc || state === "loading") return;
+      if ((!desc && !photo) || state === "loading") return;
       state = "loading"; paint();
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 60000);
@@ -243,12 +274,12 @@
         const res = await fetch(CONCEPT_API, {
           method: "POST", signal: ctrl.signal,
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ description: desc }),
+          body: JSON.stringify(photo ? { description: desc, photo } : { description: desc }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.url) throw new Error(data.error || "failed");
         await new Promise((ok, bad) => { const p = new Image(); p.onload = ok; p.onerror = bad; p.src = data.url; });
-        url = data.url; img.src = url; state = "done";
+        url = data.url; img.src = url; usedPhoto = !!photo; state = "done";
       } catch (e) {
         state = MESSAGES[e && e.message] ? e.message : "error";
       } finally {
@@ -259,7 +290,7 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       desc = clean(field.value);
-      if (desc.length < 3) { field.focus(); return; }
+      if (desc.length < 3 && !photo) { desc = ""; field.focus(); return; }
       generate();
     });
     again.addEventListener("click", generate);

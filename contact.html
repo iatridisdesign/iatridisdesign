@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=20261204b">
+  <link rel="stylesheet" href="assets/site.css?v=20261204c">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -63,9 +63,20 @@
           <p class="lede">Describe the piece you have in mind and get a quick sketch to start the conversation.</p>
           <form class="concept-form" data-concept>
             <label class="concept-label" for="concept-text">What would you like made?</label>
-            <textarea id="concept-text" name="concept" rows="3" maxlength="200" required placeholder="A large serving bowl in a plum speckle glaze, with a wavy rim"></textarea>
+            <textarea id="concept-text" name="concept" rows="3" maxlength="200" placeholder="A large serving bowl in a plum speckle glaze, with a wavy rim"></textarea>
+            <div class="concept-photo">
+              <input class="visually-hidden" id="concept-photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/*">
+              <label class="concept-photo-add" for="concept-photo"><span aria-hidden="true">＋</span> Add a photo <span class="muted">(optional)</span></label>
+              <p class="concept-photo-hint">A piece, colour or texture you love. The AI uses it as inspiration.</p>
+              <div class="concept-photo-chosen" hidden>
+                <img alt="Your reference photo">
+                <span>Photo added</span>
+                <button type="button" class="concept-photo-remove">Remove</button>
+              </div>
+              <p class="concept-photo-error" hidden>That photo couldn't be opened. Please try a JPG or PNG.</p>
+            </div>
             <div class="btn-row"><button class="btn" type="submit">Create concept</button></div>
-            <p class="concept-note">Your description is sent to Cloudflare's AI service to make the picture, and the picture is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.</p>
+            <p class="concept-note">Your description and photo are sent to Cloudflare's AI service to make the picture. Your photo isn't kept; the sketch is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.</p>
           </form>
         </div>
         <div class="concept-result" aria-live="polite" data-no-i18n>
@@ -100,9 +111,9 @@
     </div>
   </footer>
 
-  <script src="assets/pieces.js?v=20261204b"></script>
-  <script src="assets/i18n.js?v=20261204b"></script>
-  <script src="assets/site.js?v=20261204b"></script>
+  <script src="assets/pieces.js?v=20261204c"></script>
+  <script src="assets/i18n.js?v=20261204c"></script>
+  <script src="assets/site.js?v=20261204c"></script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33891862ca124e60ae1aad059bca2342"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

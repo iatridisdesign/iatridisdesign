@@ -1,9 +1,11 @@
 // Commission concept sketches for iatridisdesign.com.
-// POST /concept {description} -> checks it's a ceramic piece, writes a photo prompt,
-// draws it with Workers AI and keeps the JPEG for 180 days at /c/<id>.jpg.
+// POST /concept {description, photo?} -> checks it's a ceramic piece, writes a photo prompt,
+// (with an optional reference photo, read by a vision model) draws it with Workers AI and keeps the JPEG for 180 days at /c/<id>.jpg.
 
 const ALLOWED = ["https://iatridisdesign.com", "https://www.iatridisdesign.com", "http://127.0.0.1:8766", "http://localhost:8766"];
 const TEXT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const VISION_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"; // used when a reference photo is attached
+const MAX_PHOTO_CHARS = 1_400_000; // ~1 MB JPEG as base64; the site shrinks photos to 1024px first
 const IMAGE_MODEL = "@cf/black-forest-labs/flux-1-schnell";
 const KEEP_SECONDS = 180 * 24 * 3600;
 
@@ -22,6 +24,13 @@ crackle, matte or gloss), rim and handle details, and scale cues. Always end wit
 plain warm linen-beige background, single object centered, sharp focus, no text, no people, no hands".
 
 Reply with JSON only: {"ok": true, "prompt": "..."} or {"ok": false}`;
+
+const PHOTO_RULES = `
+The visitor also attached a reference photo. Use it as inspiration: if it shows a ceramic piece, follow its
+form, glaze and surface; if it shows something else (a flower, a landscape, a fabric, a colour palette),
+borrow its colours, textures or shapes for a ceramic piece. The written description, when there is one,
+takes priority. Never depict people, faces, hands, text or logos from the photo. If the photo is explicit,
+violent or hateful, reply {"ok": false}. If there is no description, choose a fitting ceramic piece yourself.`;
 
 const json = (body, status, cors) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...cors } });
@@ -50,17 +59,33 @@ export default {
     const { success } = await env.LIMIT.limit({ key: ip });
     if (!success) return json({ error: "busy" }, 429, cors);
 
-    let description = "";
-    try { description = String((await req.json()).description || ""); } catch {}
+    let description = "", photo = "";
+    try {
+      const body = await req.json();
+      description = String(body.description || "");
+      photo = typeof body.photo === "string" ? body.photo : "";
+    } catch {}
     description = description.replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 200);
-    if (description.length < 3) return json({ error: "empty" }, 400, cors);
+    if (photo && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo) || photo.length > MAX_PHOTO_CHARS)) {
+      return json({ error: "bad_photo" }, 400, cors);
+    }
+    if (description.length < 3 && !photo) return json({ error: "empty" }, 400, cors);
 
     try {
       // 1. Ceramics-only check + prompt writing
-      const out = await env.AI.run(TEXT_MODEL, {
-        messages: [{ role: "system", content: GUARD }, { role: "user", content: description }],
-        max_tokens: 220, temperature: 0.4,
-      });
+      const said = description || "(no description: suggest a piece inspired by the photo)";
+      const out = photo
+        ? await env.AI.run(VISION_MODEL, {
+            messages: [
+              { role: "system", content: GUARD + PHOTO_RULES },
+              { role: "user", content: [{ type: "text", text: said }, { type: "image_url", image_url: { url: photo } }] },
+            ],
+            max_tokens: 260, temperature: 0.4,
+          })
+        : await env.AI.run(TEXT_MODEL, {
+            messages: [{ role: "system", content: GUARD }, { role: "user", content: description }],
+            max_tokens: 220, temperature: 0.4,
+          });
       const raw = typeof out.response === "string" ? out.response : JSON.stringify(out.response);
       let verdict;
       try { verdict = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)); } catch { verdict = { ok: false }; }

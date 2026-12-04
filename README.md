@@ -58,6 +58,8 @@ The "Imagine your commission" box calls a small Cloudflare Worker in `worker/`
 (https://iatridis-concepts.iatridisdesign.workers.dev), on the free Cloudflare plan.
 It turns away anything that isn't a ceramic piece, writes a photo prompt with Llama 3.3,
 draws it with FLUX.1 schnell and keeps each picture for 180 days so the email link works.
+Visitors can also add a reference photo: Llama 4 Scout looks at it and blends it into the prompt.
+The photo itself is never stored.
 Visitors can make 6 sketches a minute; the free tier covers roughly 100 sketches a day.
 
 To change the rules or the photo style, edit `worker/src/index.js`, then run

@@ -298,6 +298,20 @@ section { padding: 96px 0; }
   padding: 14px 16px;
 }
 .concept-form textarea:focus { outline: none; border-color: var(--ink); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.concept-photo { margin-top: 14px; }
+.concept-photo-add {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 8px 14px; border: 1px dashed var(--ink-soft); border-radius: var(--radius); font-size: 0.9rem;
+}
+.concept-photo-add:hover, #concept-photo:focus-visible + .concept-photo-add { border-color: var(--ink); border-style: solid; }
+.concept-photo-add span[aria-hidden] { color: var(--clay); }
+.concept-photo-hint { font-size: 0.8rem; color: var(--ink-soft); margin: 8px 0 0; }
+.concept-photo-chosen { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 0.9rem; }
+.concept-photo-chosen img { width: 56px; height: 56px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.concept-photo-remove { background: none; border: 0; padding: 0; color: var(--clay); text-decoration: underline; cursor: pointer; font: inherit; }
+.concept-photo-error { font-size: 0.85rem; color: var(--clay); margin: 8px 0 0; }
+.concept-photo.has-photo .concept-photo-add, .concept-photo.has-photo .concept-photo-hint { display: none; }
 .concept-form .btn-row { margin-top: 16px; }
 .concept-form .btn[disabled] { opacity: 0.5; cursor: wait; }
 .concept-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 16px; max-width: 36em; }
