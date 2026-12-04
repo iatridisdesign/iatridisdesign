@@ -26,7 +26,7 @@
     "Ceramics": ["Cerámica", "Cerâmica"],
     "Work": ["Obra", "Obras"],
     "Shop": ["Tienda", "Loja"],
-    "About": ["Estudio", "Sobre"],
+    "About": ["Sobre mí", "Sobre mim"],
     "Contact": ["Contacto", "Contato"],
     "Menu": ["Menú", "Menu"],
     "Main": ["Principal", "Principal"],
@@ -35,16 +35,14 @@
     "Explore": ["Explorar", "Explorar"],
     "Follow": ["Seguir", "Siga"],
     "Email": ["Correo", "E-mail"],
-    "Iatridis Design. All rights reserved.": ["Iatridis Design. Todos los derechos reservados.", "Iatridis Design. Todos os direitos reservados."],
+    "Christopher Iatridis. All rights reserved.": ["Christopher Iatridis. Todos los derechos reservados.", "Christopher Iatridis. Todos os direitos reservados."],
     "Page not found": ["Página no encontrada", "Página não encontrada"],
     "Language": ["Idioma", "Idioma"],
 
     // ── Home
     "Handmade ceramics": ["Cerámica hecha a mano", "Cerâmica feita à mão"],
     "Forms for the everyday, made by hand.": ["Formas para el día a día, hechas a mano.", "Formas para o dia a dia, feitas à mão."],
-    "A ceramic practice that lives between exhibition and everyday use. Plates, jars and bowls, each one part of an ongoing process of experimentation, change and rediscovery.":
-      ["Una práctica cerámica que vive entre la exposición y el uso cotidiano. Platos, vasijas y cuencos, cada uno parte de un proceso continuo de experimentación, cambio y redescubrimiento.",
-       "Uma prática cerâmica que vive entre a exposição e o uso cotidiano. Pratos, potes e tigelas, cada um parte de um processo contínuo de experimentação, mudança e redescoberta."],
+    "I'm Christopher Iatridis, and this is my ceramic practice: work that lives between exhibition and everyday use. Plates, jars and bowls, each one part of an ongoing process of experimentation, change and rediscovery.": ["Soy Christopher Iatridis y esta es mi práctica cerámica: obra que vive entre la exposición y el uso cotidiano. Platos, vasijas y cuencos, cada uno parte de un proceso continuo de experimentación, cambio y redescubrimiento.", "Sou Christopher Iatridis e esta é a minha prática cerâmica: obras que vivem entre a exposição e o uso cotidiano. Pratos, potes e tigelas, cada um parte de um processo contínuo de experimentação, mudança e redescoberta."],
     "Shop pieces": ["Ver la tienda", "Ver a loja"],
     "View the work": ["Ver la obra", "Ver as obras"],
     "Leaf-shaped earthenware plate with fine vein texture, held up against a blue sky":
@@ -56,10 +54,8 @@
       ["Base de un plato, con los anillos del torno y la firma de Iatridis Design", "Base de um prato, com os anéis do torno e a assinatura da Iatridis Design"],
     "The studio": ["El estudio", "O ateliê"],
     "Every piece is signed and made one at a time.": ["Cada pieza está firmada y hecha una por una.", "Cada peça é assinada e feita uma de cada vez."],
-    "Each piece is shaped, glazed and fired by hand, so no two are exactly alike. Small variations in form and glaze are part of the work.":
-      ["Cada pieza se modela, se esmalta y se hornea a mano, así que no hay dos iguales. Las pequeñas variaciones de forma y esmalte son parte de la obra.",
-       "Cada peça é modelada, esmaltada e queimada à mão, então não há duas iguais. Pequenas variações de forma e esmalte fazem parte do trabalho."],
-    "About the studio": ["Sobre el estudio", "Sobre o ateliê"],
+    "I shape, glaze and fire every piece by hand, so no two are exactly alike. Small variations in form and glaze are part of the work.": ["Moldeo, esmalto y horneo cada pieza a mano, así que no hay dos iguales. Las pequeñas variaciones de forma y esmalte son parte de la obra.", "Modelo, esmalto e queimo cada peça à mão, então não há duas iguais. Pequenas variações de forma e esmalte fazem parte da obra."],
+    "About me": ["Sobre mí", "Sobre mim"],
     "Stay in touch": ["Sigamos en contacto", "Fique por dentro"],
     "Hear about new pieces first.": ["Las piezas nuevas, antes que nadie.", "Saiba das peças novas antes de todo mundo."],
     "New work is released in small batches. Follow along on Instagram or ask to be added to the list.":
@@ -91,40 +87,27 @@
       ["Lavar a mano con agua tibia y jabón, y evitar cambios bruscos de temperatura. Si piensas comer o beber en una pieza, pregunta antes y te confirmo si su esmalte es apto.",
        "Lave à mão com água morna e sabão e evite mudanças bruscas de temperatura. Se pretende comer ou beber em uma peça, pergunte antes e eu confirmo se o esmalte é adequado."],
     "Commissions": ["Encargos", "Encomendas"],
-    "A small number of custom pieces are taken on each season: sets, sizes or glazes you don't see here.":
-      ["Cada temporada acepto algunos encargos: juegos, tamaños o esmaltes que no ves aquí.", "A cada temporada aceito algumas encomendas: conjuntos, tamanhos ou esmaltes que você não vê aqui."],
+    "I take on a small number of custom pieces each season: sets, sizes or glazes you don't see here.": ["Cada temporada acepto unos pocos encargos: juegos, tamaños o esmaltes que no ves aquí.", "A cada temporada aceito algumas encomendas: jogos, tamanhos ou esmaltes que você não vê aqui."],
     "with what you have in mind.": ["y cuéntame qué tienes en mente.", "e conte o que você tem em mente."],
 
     // ── About
-    "Iatridis Design is a small ceramic studio making work that lives between exhibition and everyday use.":
-      ["Iatridis Design es un pequeño estudio de cerámica que hace obra entre la exposición y el uso cotidiano.",
-       "A Iatridis Design é um pequeno ateliê de cerâmica que cria peças entre a exposição e o uso cotidiano."],
-    "It started with a single class and a lump of clay that refused to centre. Years later the work moves in ongoing bodies: plates, jars, bowls and cups made to be looked at and to be used. Each piece is part of a larger process of experimentation, change and rediscovery.":
-      ["Empezó con una sola clase y un bollo de arcilla que no se dejaba centrar. Años después, la obra avanza en series: platos, vasijas, cuencos y tazas hechos para mirar y para usar. Cada pieza es parte de un proceso más amplio de experimentación, cambio y redescubrimiento.",
-       "Começou com uma única aula e um bolo de argila que se recusava a centralizar. Anos depois, o trabalho segue em séries: pratos, potes, tigelas e xícaras feitos para olhar e para usar. Cada peça faz parte de um processo maior de experimentação, mudança e redescoberta."],
-    "Pieces are made in small batches, one at a time, and every one is signed on the underside. When a batch sells out, the next one is always a little different.":
-      ["Las piezas se hacen en tandas pequeñas, una por una, y cada una lleva la firma en la base. Cuando una tanda se agota, la siguiente siempre es un poco distinta.",
-       "As peças são feitas em pequenos lotes, uma de cada vez, e todas são assinadas na base. Quando um lote esgota, o próximo é sempre um pouco diferente."],
+    "I'm Christopher Iatridis. Iatridis Design is my ceramic practice, making work that lives between exhibition and everyday use.": ["Soy Christopher Iatridis. Iatridis Design es mi práctica cerámica: obra que vive entre la exposición y el uso cotidiano.", "Sou Christopher Iatridis. Iatridis Design é a minha prática cerâmica: obras que vivem entre a exposição e o uso cotidiano."],
+    "It started with a single class and a lump of clay that refused to centre. Years later my work moves in ongoing bodies: plates, jars, bowls and cups made to be looked at and to be used. Each piece is part of a larger process of experimentation, change and rediscovery.": ["Empezó con una sola clase y un trozo de arcilla que se negaba a centrarse. Años después, mi obra avanza en series continuas: platos, vasijas, cuencos y tazas hechos para mirarse y para usarse. Cada pieza es parte de un proceso más amplio de experimentación, cambio y redescubrimiento.", "Começou com uma única aula e um pedaço de argila que se recusava a centralizar. Anos depois, meu trabalho segue em séries contínuas: pratos, potes, tigelas e xícaras feitos para serem vistos e usados. Cada peça faz parte de um processo maior de experimentação, mudança e redescoberta."],
+    "I make pieces in small batches, one at a time, and sign every one on the underside. When a batch sells out, the next one is always a little different.": ["Hago las piezas en pequeñas tandas, una a una, y firmo cada una en la base. Cuando una tanda se agota, la siguiente siempre es un poco distinta.", "Faço as peças em pequenos lotes, uma de cada vez, e assino cada uma na base. Quando um lote esgota, o próximo é sempre um pouco diferente."],
     "Process": ["Proceso", "Processo"],
     "How the work is made": ["Cómo se hace", "Como é feito"],
     "Clay": ["Arcilla", "Argila"],
-    "Work is made in earthenware and stoneware: warm, forgiving clays that take colour beautifully and keep the softness of the hand that shaped them.":
-      ["Se trabaja en loza y gres: arcillas cálidas y nobles que toman muy bien el color y conservan la suavidad de la mano que les dio forma.",
-       "O trabalho é feito em faiança e grés: argilas quentes e generosas que recebem bem a cor e guardam a suavidade da mão que as moldou."],
+    "I work in earthenware and stoneware: warm, forgiving clays that take colour beautifully and keep the softness of the hand that shaped them.": ["Trabajo con loza y gres: arcillas cálidas y nobles que toman el color de maravilla y conservan la suavidad de la mano que las formó.", "Trabalho com faiança e grés: argilas quentes e generosas que recebem bem a cor e guardam a suavidade da mão que as moldou."],
     "Making": ["Modelado", "Modelagem"],
-    "Pieces are shaped by hand and on the wheel, so each one carries small marks of how it was made.":
-      ["Las piezas se modelan a mano y en el torno, así que cada una conserva pequeñas marcas de cómo fue hecha.", "As peças são modeladas à mão e no torno, então cada uma carrega pequenas marcas de como foi feita."],
+    "I shape each piece by hand and on the wheel, so it carries small marks of how it was made.": ["Doy forma a cada pieza a mano y en el torno, así que lleva pequeñas marcas de cómo fue hecha.", "Dou forma a cada peça à mão e no torno, então ela carrega pequenas marcas de como foi feita."],
     "Glaze": ["Esmalte", "Esmalte"],
-    "Glazes are applied by hand. Drips, pooling and variation from piece to piece are part of the result.":
-      ["Los esmaltes se aplican a mano. Los chorreados, las acumulaciones y las diferencias entre piezas son parte del resultado.", "Os esmaltes são aplicados à mão. Escorridos, acúmulos e variações de peça para peça fazem parte do resultado."],
+    "I apply every glaze by hand. Drips, pooling and variation from piece to piece are part of the result.": ["Aplico cada esmalte a mano. Los chorreados, las acumulaciones y las variaciones entre piezas son parte del resultado.", "Aplico cada esmalte à mão. Escorridos, acúmulos e variações de peça para peça fazem parte do resultado."],
     "Let's talk.": ["Hablemos.", "Vamos conversar."],
     "For commissions, stockists, exhibitions or questions about a piece.":
       ["Para encargos, tiendas, exposiciones o consultas sobre una pieza.", "Para encomendas, lojas, exposições ou dúvidas sobre uma peça."],
 
     // ── Contact
-    "Questions about a piece, commissions, wholesale or exhibitions. Emails are usually answered within a few days.":
-      ["Consultas sobre una pieza, encargos, ventas al por mayor o exposiciones. Los correos suelen responderse en pocos días.",
-       "Dúvidas sobre uma peça, encomendas, atacado ou exposições. Os e-mails costumam ser respondidos em poucos dias."],
+    "Questions about a piece, commissions, wholesale or exhibitions. I usually answer emails within a few days.": ["Preguntas sobre una pieza, encargos, ventas al por mayor o exposiciones. Suelo responder los correos en unos días.", "Dúvidas sobre uma peça, encomendas, atacado ou exposições. Costumo responder os e-mails em poucos dias."],
     "Newsletter": ["Novedades", "Novidades"],
     "Start a commission →": ["Hacer un encargo →", "Fazer uma encomenda →"],
     "Join the list →": ["Unirme a la lista →", "Entrar na lista →"],
@@ -132,21 +115,13 @@
 
     // ── Home: commission teaser under the hero buttons
     "Request a commission": ["Pedir un encargo", "Pedir uma encomenda"],
-    "Have a piece in mind? There are three easy ways to start, and we'll make it together.":
-      ["¿Tienes una pieza en mente? Hay tres formas fáciles de empezar, y la hacemos juntos.",
-       "Tem uma peça em mente? Há três jeitos fáceis de começar, e a gente faz junto."],
+    "Have a piece in mind? There are three easy ways to start, and I'll make it with you.": ["¿Tienes una pieza en mente? Hay tres formas fáciles de empezar, y la hago contigo.", "Tem uma peça em mente? Há três jeitos fáceis de começar, e eu faço com você."],
     "Imagine it.": ["Imagínala.", "Imagine."],
-    "Sketch it with our AI tool, upload your own drawing or photo, or simply describe what you're looking for.":
-      ["Bocétala con nuestra herramienta de IA, sube tu propio dibujo o foto, o simplemente describe lo que buscas.",
-       "Faça um esboço com nossa ferramenta de IA, envie seu próprio desenho ou foto, ou simplesmente descreva o que procura."],
+    "Sketch it with my AI tool, upload your own drawing or photo, or simply describe what you're looking for.": ["Bocétala con mi herramienta de IA, sube tu propio dibujo o foto, o simplemente describe lo que buscas.", "Faça um esboço com minha ferramenta de IA, envie seu próprio desenho ou foto, ou simplesmente descreva o que procura."],
     "Shape it together.": ["Le damos forma juntos.", "Damos forma juntos."],
-    "Send us the sketch and we'll talk through size, clay, glaze and timing.":
-      ["Envíanos el boceto y conversamos sobre tamaño, arcilla, esmalte y plazos.",
-       "Envie o esboço e conversamos sobre tamanho, argila, esmalte e prazos."],
+    "Send me the sketch and I'll talk you through size, clay, glaze and timing.": ["Envíame el boceto y lo conversamos: tamaño, arcilla, esmalte y plazos.", "Me envie o esboço e conversamos: tamanho, argila, esmalte e prazos."],
     "Made by hand.": ["Hecha a mano.", "Feita à mão."],
-    "Your piece is thrown, glazed and fired in the studio, with progress photos along the way.":
-      ["Tu pieza se tornea, esmalta y hornea en el taller, con fotos del proceso en cada etapa.",
-       "Sua peça é torneada, esmaltada e queimada no ateliê, com fotos do processo em cada etapa."],
+    "I throw, glaze and fire your piece in my studio, and send you progress photos along the way.": ["Torneo, esmalto y horneo tu pieza en mi taller, y te envío fotos del proceso.", "Eu torneio, esmalto e queimo sua peça no meu ateliê, e envio fotos do processo."],
     // ── Contact: commission concept sketch
     "Dream up a commission.": ["Imagina tu encargo.", "Imagine sua encomenda."],
     "Describe the piece you have in mind and get a quick sketch to start the conversation.":
@@ -155,34 +130,28 @@
     "A large serving bowl in a plum speckle glaze, with a wavy rim":
       ["Una fuente grande con esmalte ciruela moteado y borde ondulado", "Uma travessa grande com esmalte ameixa pintado e borda ondulada"],
     "Create concept": ["Crear boceto", "Criar esboço"],
-    "Your description is sent to Cloudflare's AI service to make the picture, and the picture is kept for six months so you can share it with us. Concepts are rough AI sketches, not previews of the finished piece.":
-      ["Tu descripción se envía al servicio de IA de Cloudflare para crear la imagen, que se guarda seis meses para que puedas compartirla con nosotros. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.",
-       "Sua descrição é enviada ao serviço de IA da Cloudflare para criar a imagem, que fica guardada por seis meses para você compartilhá-la conosco. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
+    "Your description is sent to Cloudflare's AI service to make the picture, and the picture is kept for six months so you can share it with me. Concepts are rough AI sketches, not previews of the finished piece.": ["Tu descripción se envía al servicio de IA de Cloudflare para crear la imagen, que se guarda seis meses para que puedas compartirla conmigo. Los bocetos son aproximaciones hechas con IA, no una vista previa de la pieza final.", "Sua descrição é enviada ao serviço de IA da Cloudflare para criar a imagem, que fica guardada por seis meses para você compartilhá-la comigo. Os esboços são aproximações feitas com IA, não uma prévia da peça final."],
     // ── Contact: three ways to request a commission
     "Request a commission.": ["Pide un encargo.", "Peça uma encomenda."],
-    "Three ways to start. Pick whichever feels easiest and we'll take it from there by email.":
-      ["Tres formas de empezar. Elige la que te resulte más fácil y seguimos por correo.",
-       "Três jeitos de começar. Escolha o mais fácil para você e seguimos por e-mail."],
+    "Three ways to start. Pick whichever feels easiest and I'll take it from there by email.": ["Tres formas de empezar. Elige la que te resulte más fácil y te respondo por correo.", "Três jeitos de começar. Escolha o mais fácil para você e eu respondo por e-mail."],
     "Ways to request a commission": ["Formas de pedir un encargo", "Formas de pedir uma encomenda"],
     "Sketch it with AI": ["Bocétalo con IA", "Esboce com IA"],
     "Describe it and get a concept picture": ["Descríbelo y recibe una imagen de concepto", "Descreva e receba uma imagem de conceito"],
     "Upload your own sketch": ["Sube tu propio boceto", "Envie seu próprio esboço"],
     "A drawing or photo of what you're imagining": ["Un dibujo o una foto de lo que imaginas", "Um desenho ou uma foto do que você imagina"],
     "Just describe it": ["Solo descríbelo", "Só descreva"],
-    "Tell us in your own words": ["Cuéntanos con tus palabras", "Conte com suas palavras"],
+    "Tell me in your own words": ["Cuéntame con tus palabras", "Me conte com suas palavras"],
     "Your sketch or photo": ["Tu boceto o foto", "Seu esboço ou foto"],
     "Your sketch": ["Tu boceto", "Seu esboço"],
     "Choose a sketch or photo": ["Elige un boceto o una foto", "Escolha um esboço ou uma foto"],
     "That picture couldn't be opened. Please try a JPG or PNG.": ["No pudimos abrir esa imagen. Prueba con un JPG o PNG.", "Não conseguimos abrir essa imagem. Tente um JPG ou PNG."],
-    "Tell us about it": ["Cuéntanos sobre él", "Conte sobre ele"],
+    "Tell me about it": ["Cuéntame sobre él", "Me conte sobre ele"],
     "(optional)": ["(opcional)", "(opcional)"],
     "This is what I was thinking: a tall jug, about 25 cm, in a dark blue glaze":
       ["Esto es lo que tenía en mente: una jarra alta, de unos 25 cm, con esmalte azul oscuro",
        "Era isso que eu estava pensando: uma jarra alta, de uns 25 cm, com esmalte azul-escuro"],
     "Send my sketch": ["Enviar mi boceto", "Enviar meu esboço"],
-    "Your picture is uploaded so we can see it, and kept for six months. Sending opens your email app with everything filled in.":
-      ["Tu imagen se sube para que podamos verla y se guarda seis meses. Al enviar se abre tu correo con todo completo.",
-       "Sua imagem é enviada para que possamos vê-la e fica guardada por seis meses. Ao enviar, seu e-mail abre com tudo preenchido."],
+    "Your picture is uploaded so I can see it, and kept for six months. Sending opens your email app with everything filled in.": ["Tu imagen se sube para que pueda verla y se guarda seis meses. Al enviar se abre tu correo con todo completo.", "Sua imagem é enviada para que eu possa vê-la e fica guardada por seis meses. Ao enviar, seu e-mail abre com tudo preenchido."],
     "What are you looking for?": ["¿Qué estás buscando?", "O que você está procurando?"],
     "A set of six dinner plates in a speckled white glaze, for everyday use":
       ["Un juego de seis platos llanos con esmalte blanco moteado, para el día a día",
@@ -192,15 +161,11 @@
        "Por favor, descreva o que procura: a peça ou o jogo, o tamanho aproximado, cores ou esmalte, como vai usar e para quando quer."],
     "Send request": ["Enviar pedido", "Enviar pedido"],
     "Sending opens your email app with your request filled in.": ["Al enviar se abre tu correo con el pedido completo.", "Ao enviar, seu e-mail abre com o pedido preenchido."],
-    "Your email app should open now with everything filled in. If it doesn't, write to us at {e}.":
-      ["Tu correo debería abrirse ahora con todo completo. Si no se abre, escríbenos a {e}.",
-       "Seu e-mail deve abrir agora com tudo preenchido. Se não abrir, escreva para {e}."],
+    "Your email app should open now with everything filled in. If it doesn't, write to me at {e}.": ["Tu correo debería abrirse ahora con todo completo. Si no se abre, escríbeme a {e}.", "Seu e-mail deve abrir agora com tudo preenchido. Se não abrir, escreva para {e}."],
     "Please choose a sketch or photo first.": ["Primero elige un boceto o una foto.", "Primeiro escolha um esboço ou uma foto."],
     "Uploading your sketch…": ["Subiendo tu boceto…", "Enviando seu esboço…"],
     "That's a lot of uploads at once. Please wait a minute and try again.": ["Son muchas subidas seguidas. Espera un minuto y vuelve a intentarlo.", "São muitos envios seguidos. Espere um minuto e tente de novo."],
-    "The upload didn't work. Please try again, or email us at {e} and attach your sketch.":
-      ["La subida no funcionó. Inténtalo de nuevo o escríbenos a {e} con tu boceto adjunto.",
-       "O envio não funcionou. Tente de novo ou escreva para {e} com seu esboço anexado."],
+    "The upload didn't work. Please try again, or email me at {e} and attach your sketch.": ["La subida no funcionó. Inténtalo de nuevo o escríbeme a {e} con tu boceto adjunto.", "O envio não funcionou. Tente de novo ou escreva para {e} com seu esboço anexado."],
     "Commission request": ["Pedido de encargo", "Pedido de encomenda"],
     "Hello,\n\nHere's a sketch of what I'm thinking:\n{u}\n\n": ["Hola:\n\nAquí va un boceto de lo que tengo en mente:\n{u}\n\n", "Olá,\n\nAqui vai um esboço do que estou pensando:\n{u}\n\n"],
     "Hello,\n\nThis is what I'm looking for:\n\n{d}\n\n": ["Hola:\n\nEsto es lo que estoy buscando:\n\n{d}\n\n", "Olá,\n\nIsto é o que estou procurando:\n\n{d}\n\n"],

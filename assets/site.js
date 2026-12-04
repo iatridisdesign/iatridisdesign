@@ -298,7 +298,7 @@
   // Shared: show a status line under a form, then open the visitor's email app
   const say = (el, msg, vars) => { el.hidden = !msg; el.textContent = msg ? t(msg, vars) : ""; };
   const openMail = (statusEl, href) => {
-    say(statusEl, "Your email app should open now with everything filled in. If it doesn't, write to us at {e}.", { e: SITE.email });
+    say(statusEl, "Your email app should open now with everything filled in. If it doesn't, write to me at {e}.", { e: SITE.email });
     location.href = href;
   };
 
@@ -354,7 +354,7 @@
           t("Hello,\n\nHere's a sketch of what I'm thinking:\n{u}\n\n", { u: uploaded }) + (words ? words + "\n\n" : "")));
       } catch (e2) {
         say(status, e2.message === "busy" ? "That's a lot of uploads at once. Please wait a minute and try again."
-          : "The upload didn't work. Please try again, or email us at {e} and attach your sketch.", { e: SITE.email });
+          : "The upload didn't work. Please try again, or email me at {e} and attach your sketch.", { e: SITE.email });
       } finally {
         button.disabled = false;
       }
